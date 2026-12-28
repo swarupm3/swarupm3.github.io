@@ -2,556 +2,2138 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Swarup Majumder — Portfolio</title>
-  <meta name="description" content="Personal website and portfolio of Swarup Majumder — projects, resume, and contact." />
-  <meta name="color-scheme" content="light dark">
-  <!-- Open Graph / Twitter (optional placeholders) -->
-  <meta property="og:title" content="Swarup Majumder — Portfolio" />
-  <meta property="og:description" content="Projects, resume, and contact information." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="http://localhost:5500/" />
-  <meta property="og:image" content="poster_img.png" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="favicon.ico">
-  <style>
-    :root{
-      --bg: #0b0c0f;
-      --card: #11131a;
-      --fg: #eaeef5;
-      --muted: #9aa4b2;
-      --brand: #ff5c7f;
-      --brand-2: #ee223d;
-      --ring: rgba(239, 255, 92, 0.35);
-      --shadow: rgba(2,6,23,0.6);
-      --border: #1e2230;
-    }
-    @media (prefers-color-scheme: light){
-      :root{
-        --bg: #f8fafc;
-        --card: #ffffff;
-        --fg: #0b1220;
-        --muted: #52607a;
-        --brand: #be4866;
-        --brand-2: #5c4b968383;
-        --ring: rgba(109,40,217,0.25);
-        --shadow: rgba(2,6,23,0.06);
-        --border: #e5e7eb;
-      }
-    }
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    body{
-      margin:0;
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
-      color:var(--fg);
-      background: var(--bg);
-      line-height:1.6;
-    }
-    a{color:inherit; text-decoration:none}
-    a:hover{color:var(--brand-2)}
-    .container{max-width:1280px; padding:0 1rem; margin:0 auto}
-    .nav{position:sticky; top:0; z-index:30; backdrop-filter:saturate(140%) blur(8px); background:color-mix(in oklab, var(--bg), transparent 60%); border-bottom:1px solid var(--border)}
-    .nav-inner{display:flex; gap:1rem; align-items:center; justify-content:space-between; padding:.9rem 0}
-    .logo{display:flex; align-items:center; gap:.6rem; font-weight:700}
-    .logo .dot{width:.65rem; height:.65rem; border-radius:999px; background:linear-gradient(135deg,var(--brand),var(--brand-2)); box-shadow:0 0 0 3px var(--ring)}
-    .nav ul{list-style:none; display:flex; gap:1rem; padding:0; margin:0}
-    .nav a{padding:.5rem .75rem; border-radius:.6rem; border:1px solid transparent}
-    .nav a:focus-visible, .btn:focus-visible{outline:2px solid var(--brand); outline-offset:2px}
-    .nav a:hover{border-color:var(--border); background:color-mix(in hsl, var(--card), transparent 60%)}
-
-    .btn{display:inline-flex; align-items:center; gap:.5rem; padding:.7rem 1rem; border-radius:.9rem; border:1px solid var(--border); background:linear-gradient(180deg, color-mix(in oklab,var(--card),#000 10%), color-mix(in oklab,var(--card),#000 18%));
-      box-shadow:0 8px 24px var(--shadow); color:var(--fg); transition:transform .15s ease, border-color .15s ease}
-    .btn:hover{transform:translateY(-1px); border-color:color-mix(in oklab, var(--brand), transparent 65%)}
-    .btn.secondary{background:transparent}
-
-    .hero{display:grid; grid-template-columns:1.2fr .8fr; gap:2rem; align-items:center; padding:5rem 0 3rem}
-    @media (max-width:900px){.hero{grid-template-columns:1fr; padding:3rem 0 2rem}}
-    .pill{display:inline-flex; align-items:center; gap:.5rem; padding:.3rem .6rem; border-radius:999px; font-size:.85rem; color:var(--muted); border:1px solid var(--border)}
-    .title{font-weight:800; letter-spacing:-.02em; line-height:1.1; font-size:clamp(2rem, 1rem + 4vw, 3.25rem); margin:.6rem 0 1rem}
-    .subtitle{color:var(--muted); max-width:100%}
-    .kbd{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; background:color-mix(in oklab,var(--card), #000 8%); border:1px solid var(--border); padding:.12rem .4rem; border-radius:.4rem}
-
-    .card{border:1px solid var(--border); background:linear-gradient(180deg, color-mix(in oklab,var(--card),#000 6%), color-mix(in oklab,var(--card),#000 14%)); border-radius:1.1rem; box-shadow:0 12px 28px var(--shadow)}
-    .card.pad{padding:1.25rem}
-
-    .cta{display:flex; gap:.8rem; flex-wrap:wrap; margin-top:1.2rem}
-    .avatar{aspect-ratio:1/1; width:min(260px, 60vw); border-radius:1.1rem; overflow:hidden; border:1px solid var(--border)}
-    .avatar img{width:100%; height:100%; object-fit:cover; display:block; filter:saturate(108%)}
-
-    section{padding:2.2rem 0}
-    section h2{font-size:1.5rem; margin:0 0 .8rem; letter-spacing:-.01em}
-    .grid{display:grid; grid-template-columns:repeat(12, 1fr); gap:1rem}
-    .col-4{grid-column:span 4}
-    .col-6{grid-column:span 6}
-    .col-8{grid-column:span 8}
-    .col-12{grid-column:span 12}
-    @media (max-width:900px){.col-4,.col-6,.col-8{grid-column:span 12}}
-
-    .project{display:flex; flex-direction:column; gap:.8rem}
-    .project .thumb{aspect-ratio:16/9; width:100%; border-radius:.8rem; overflow:hidden; border:1px solid var(--border); background:color-mix(in oklab,var(--card), #000 10%)}
-    .project .thumb img{width:100%; height:100%; object-fit:cover; display:block}
-    .tags{display:flex; flex-wrap:wrap; gap:.4rem}
-    .tag{font-size:.8rem; padding:.25rem .5rem; border:1px solid var(--border); color:var(--muted); border-radius:.5rem}
-
-    .filterbar{display:flex; gap:.6rem; flex-wrap:wrap; margin:.6rem 0 1rem}
-    .filterbar button{cursor:pointer}
-
-    .list{display:flex; flex-direction:column; gap:.8rem}
-    .row{display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.8rem 1rem; border-radius:.8rem; border:1px solid var(--border)}
-    .row small{color:var(--muted)}
-
-    footer{padding:3rem 0; color:var(--muted)}
-    .dot-sep{opacity:.35; margin:0 .5ch}
-
-    .resume{display:grid; grid-template-columns:1fr 1fr; gap:1rem}
-    @media (max-width:900px){.resume{grid-template-columns:1fr}}
-
-    .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0}
-
-    #research {
-      background: color-mix(in oklab, var(--card), transparent 90%);
-      border: 1px solid var(--border);
-      border-radius: 1rem;
-      padding: 2.5rem 1rem;
-    }
-    .thumb.poster {
-      aspect-ratio: auto;
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swarup Majumder</title>
+  <meta name="description" content="Personal website of Swarup Majumder — Computer Engineering senior at UIUC focused on hardware and embedded systems." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />  <style>
+    :root {
+      --bg: #111111;
+      --fg: #e5e5e5;
+      --muted: #888888;
+      --accent: #f5b971;
+      --border: #2a2a2a;
+      --surface: #161616;
     }
 
-    .thumb.poster img {
-      object-fit: contain;
-      background: #0b0c0f;
-    }
-    /* ===== Project carousel ===== */
-    .carousel {
-      position: relative;
-      overflow: hidden;
+    :root[data-theme="light"] {
+      --bg: #f8fafc;
+      --fg: #111827;
+      --muted: #64748b;
+      --accent: #b45309;
+      --border: #e2e8f0;
+      --surface: #ffffff;
     }
 
-    .carousel-track {
-      display: flex;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--bg);
+      color: var(--fg);
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--fg);
+      padding: 2.5rem 1.25rem 4rem;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
       width: 100%;
-      transition: transform 0.4s ease;
+      max-width: 780px;
+      margin: 0 auto;
     }
 
-    .carousel-track > * {
-      min-width: 100%;
+    /* ===== Navigation Bar ===== */
+    header {
+      margin-bottom: 2.5rem;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.9rem 1.1rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--accent);
+      font-size: 0.95rem;
+    }
+
+    .nav a,
+    .nav button {
+      background: none;
+      border: none;
+      color: var(--fg);
+      font-family: inherit;
+      font-size: inherit;
+      text-decoration: none;
+      cursor: pointer;
+      padding: 0.15rem 0;
+      transition: color 0.15s ease;
+    }
+
+    .nav a:hover,
+    .nav button:hover {
+      color: var(--accent);
+    }
+
+    .nav .nav-link.active {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .nav-sep {
+      color: var(--muted);
+      user-select: none;
+    }
+
+    .theme-toggle {
+      margin-left: auto;
+      color: var(--muted) !important;
+      font-size: 0.85rem !important;
+      border: 1px solid var(--border) !important;
+      padding: 0.1rem 0.55rem !important;
+      border-radius: 3px;
+      transition: color 0.15s ease, border-color 0.15s ease !important;
+    }
+
+    .theme-toggle:hover {
+      color: var(--accent) !important;
+      border-color: var(--accent) !important;
+    }
+
+    /* ===== Views & Smooth Transitions ===== */
+    .view {
+      display: none;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .view.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== Typography ===== */
+    h1, h2 {
+      color: var(--accent);
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    h3 {
+      color: var(--fg);
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    p {
+      color: var(--fg);
+      margin-bottom: 1rem;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    a.inline-link {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      transition: opacity 0.15s ease;
+    }
+
+    a.inline-link:hover {
+      opacity: 0.78;
+    }
+
+    /* ===== Bullet Lists ===== */
+    ul.mono-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 0.5rem 0 0;
+    }
+
+    ul.mono-list li {
+      position: relative;
+      padding-left: 1.15rem;
+      margin-bottom: 0.55rem;
+      color: var(--fg);
+    }
+
+    ul.mono-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--fg);
+    }
+
+    /* ===== Home View: Two-Column About ===== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 210px;
+      gap: 2.25rem;
+      align-items: start;
+      margin-bottom: 0;
+    }
+
+    .pfp-frame {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pfp-frame img {
+      width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
     }
 
-    .carousel video {
-      background: black;
-    }
-
-    .carousel-btn {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      background: rgba(0,0,0,0.55);
-      color: white;
-      border: none;
-      font-size: 1.5rem;
-      padding: 0.2rem 0.6rem;
-      cursor: pointer;
-      border-radius: 0.4rem;
-      opacity: 0;
-      z-index: 5;
-    }
-
-    .carousel:hover .carousel-btn {
-      opacity: 1;
-    }
-
-    .carousel-btn.prev { left: 0.5rem; }
-    .carousel-btn.next { right: 0.5rem; }
-    #contact form {
+    .pfp-fallback {
+      width: 100%;
+      height: 100%;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-align: center;
       padding: 1rem;
     }
-    #contact input,
-    #contact textarea {
-      width: 100%;
-      display: block;
-      margin-bottom: 0.75rem;
+
+    /* ===== Work View Sections ===== */
+    .work-section {
+      padding-bottom: 2rem;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
     }
 
-    
+    .work-section:last-of-type {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .entry {
+      margin-bottom: 1.75rem;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.25rem 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .tags {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin: 0.75rem 0 0.5rem;
+    }
+
+    .links-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+    }
+
+    /* ===== Media Frame ===== */
+    .media-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      margin: 0.9rem 0 1rem;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .media-frame video,
+    .media-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .media-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      color: var(--muted);
+      font-size: 0.82rem;
+      text-align: center;
+      padding: 1.5rem;
+    }
+
+    /* ===== Embedded PDF Viewer & Collapsible Dropdown ===== */
+    .pdf-viewer {
+      width: 100%;
+      height: 760px;
+      margin-top: 1rem;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+    }
+
+    .pdf-viewer object {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .pdf-toggle-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--accent);
+      font-family: inherit;
+      font-size: inherit;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      transition: opacity 0.15s ease;
+    }
+
+    .pdf-toggle-btn:hover {
+      opacity: 0.78;
+    }
+
+    .pdf-dropdown {
+      display: none;
+      margin-top: 1rem;
+    }
+
+    .pdf-dropdown.open {
+      display: block;
+    }
+
+    .pdf-dropdown .pdf-viewer {
+      margin-top: 0;
+    }
+
+    .pdf-fallback {
+      padding: 1.25rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    /* ===== Skills Table ===== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 0.45rem 1rem;
+      margin-top: 1.25rem;
+      font-size: 0.9rem;
+    }
+
+    .skills-label {
+      color: var(--muted);
+    }
+
+    /* ===== Projects Lists + Inline Readers ===== */
+    .project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .project-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .project-title-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--fg);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      transition: color 0.15s ease;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      text-decoration-color: var(--border);
+    }
+
+    .project-title-btn:hover {
+      color: var(--accent);
+      text-decoration-color: var(--accent);
+    }
+
+    .project-summary {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 0.2rem;
+      margin-bottom: 0;
+    }
+
+    .project-reader {
+      display: none;
+    }
+
+    .project-reader.active {
+      display: block;
+    }
+
+    .back-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 0.88rem;
+      cursor: pointer;
+      margin-bottom: 1.25rem;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      transition: opacity 0.15s ease;
+    }
+
+    .back-btn:hover {
+      opacity: 0.78;
+    }
+
+    /* ===== OOO Processor Showcase ===== */
+    .ooo-section {
+      margin-top: 1.75rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .ooo-section h4 {
+      color: var(--accent);
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+    }
+
+    .ooo-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin-top: 0.75rem;
+    }
+
+    .ooo-kpi-btn {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.7rem 0.75rem;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--fg);
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .ooo-kpi-btn:hover,
+    .ooo-kpi-btn.active {
+      border-color: var(--accent);
+    }
+
+    .ooo-kpi-label {
+      display: block;
+      color: var(--muted);
+      font-size: 0.72rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .ooo-kpi-val {
+      display: block;
+      color: var(--accent);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .ooo-kpi-sub {
+      display: block;
+      color: var(--muted);
+      font-size: 0.72rem;
+      margin-top: 0.15rem;
+    }
+
+    .ooo-detail-box {
+      margin-top: 0.75rem;
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      font-size: 0.85rem;
+    }
+
+    .ooo-diagram-wrap {
+      width: 100%;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      padding: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .ooo-diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .ooo-node {
+      cursor: pointer;
+    }
+
+    .ooo-node rect {
+      fill: var(--bg);
+      stroke: var(--border);
+      stroke-width: 1.25;
+      transition: stroke 0.15s ease, fill 0.15s ease;
+    }
+
+    .ooo-node:hover rect,
+    .ooo-node.selected rect {
+      stroke: var(--accent);
+      stroke-width: 1.9;
+    }
+
+    .ooo-node.selected rect {
+      fill: color-mix(in srgb, var(--accent) 12%, var(--bg));
+    }
+
+    .ooo-node text {
+      fill: var(--fg);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 7.4px;
+      pointer-events: none;
+    }
+
+    .ooo-bus rect {
+      fill: color-mix(in srgb, var(--accent) 10%, var(--bg));
+      stroke: var(--border);
+      stroke-width: 1.1;
+    }
+
+    .ooo-bus text {
+      fill: var(--accent);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 8px;
+      font-weight: 700;
+    }
+
+    .ooo-wire {
+      stroke: var(--muted);
+      stroke-width: 1.05;
+      fill: none;
+      opacity: 0.8;
+    }
+
+    .ooo-wire-accent {
+      stroke: var(--accent);
+      stroke-width: 1.1;
+      fill: none;
+      opacity: 0.85;
+    }
+
+    .ooo-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      margin-top: 0.65rem;
+    }
+
+    table.ooo-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      text-align: left;
+    }
+
+    table.ooo-table th,
+    table.ooo-table td {
+      padding: 0.5rem 0.65rem;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    table.ooo-table th {
+      color: var(--muted);
+      font-weight: 700;
+      background-color: var(--bg);
+    }
+
+    table.ooo-table tr.clickable-row {
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    table.ooo-table tr.clickable-row:hover td {
+      color: var(--accent);
+    }
+
+    table.ooo-table tr.clickable-row.active td {
+      background-color: color-mix(in srgb, var(--accent) 12%, var(--bg));
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      margin-top: 3.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 720px) {
+      .ooo-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 1.75rem 1.1rem 3rem;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .pfp-frame {
+        max-width: 220px;
+      }
+
+      .pdf-viewer {
+        height: 520px;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+        gap: 0.15rem;
+      }
+
+      .skills-grid .skills-val {
+        margin-bottom: 0.65rem;
+      }
+    }
   </style>
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      const theme = saved || (prefersLight ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
 </head>
 <body>
-  <header class="nav">
-    <div class="container nav-inner">
-      <a href="#top" class="logo" aria-label="Home"><span class="dot" aria-hidden="true"></span> <span>Swarup Majumder</span></a>
-      <nav aria-label="Primary">
-        <ul>
-          <li><a href="#research">Research</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#resume">Resume</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
+  <div class="container">
+    <!-- Top Navigation -->
+    <header>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#swarup" class="nav-link active" data-tab="swarup">Swarup</a>
+        <span class="nav-sep" aria-hidden="true">|</span>
+        <a href="#research" class="nav-link" data-tab="experience">Research</a>
+        <a href="#projects" class="nav-link" data-tab="projects">Projects</a>
+        <a href="#resume" class="nav-link" data-tab="resume">Resume</a>
+        <a href="https://www.linkedin.com/in/swarup-majumder-296931298/" target="_blank" rel="noopener">LinkedIn</a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark and light mode">Light</button>
       </nav>
-    </div>
-  </header>
+    </header>
 
-  <main id="top" class="container">
-    <section class="hero">
-      <div>
-        <h1 class="title">Hi, I’m <span style="background:linear-gradient(135deg,var(--brand),var(--brand-2)); -webkit-background-clip:text; background-clip:text; color:transparent">Swarup Majumder</span>!<br/></h1>
-        <p class="subtitle">I'm a Computer Engineering junior at the University of Illinois at Urbana-Champaign (UIUC). I serve as an Undergraduate Research Assistant at the 
-        <a href="https://parasollab.web.illinois.edu/"
-        target="_blank"
-        rel="noopener"
-        style="font-weight:600">
-        Parasol Lab
-        </a> under <a href="https://siebelschool.illinois.edu/about/people/faculty/rwerger"
-        target="_blank"
-        rel="noopener"
-        style="font-weight:600">
-        Professor Lawrence Rauchwerger,
-        </a> working on the STAPL project. I'm also an Undergraduate Teaching Assistant for 
-        <a href="https://courses.grainger.illinois.edu/ece220/sp2026/"
-        target="_blank"
-        rel="noopener"
-        style="font-weight:600">
-        ECE 220: Computer Systems Programming
-        </a> and <a href="https://courses.grainger.illinois.edu/ece385/sp2026/"
-        target="_blank"
-        rel="noopener"
-        style="font-weight:600">
-        ECE 385: Digital Systems Laboratory
-        </a> at UIUC. My interests are in Computer Architecture/RTL Design, High Performance Computing, and Embedded Systems. </p>
-        <div class="cta">
-          <a class="btn" href="#projects">View Projects</a>
-          <a class="btn secondary" href="mailto:swarupm2@illinois.edu">Email Me</a>
-          <a class="btn secondary" href="https://www.linkedin.com/in/swarup-majumder-296931298/" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="btn secondary" href="https://github.com/swarupm3" target="_blank" rel="noopener">GitHub</a>
-        </div>
-        <p style="margin-top:.8rem; color:var(--muted)">Press <span class="kbd">/</span> to search.</p>
-      </div>
-      <div class="card avatar">
-        <img src="files/pfp.jpg" alt="Portrait or workspace" loading="lazy" />
-      </div>
-    </section>
-
-    <!-- Research -->
-    <section id="research">
-      <h2>Research</h2>
-      <div class="grid">
-        <article class="col-12 card pad project" data-tags="cuda hpc research">
-          <a class="thumb thumb-overlay poster" href="STAPL_POSTER_COPY.pdf" target="_blank" rel="noopener">
-          <img src="files/poster_img.png" alt="Research poster thumbnail" loading="lazy" />
-          <div class="thumb-title">
-            GPU Acceleration for STAPL
-            <span>Parasol Laboratory, UIUC</span>
-          </div>
-        </a>
+    <main>
+      <!-- View 1: Swarup (Home / About) -->
+      <section id="view-swarup" class="view active visible" aria-label="About Swarup">
+        <div class="about-grid">
           <div>
-            <h3>GPU Interoperability for Standard Template Adaptive Parallel Library (STAPL) — Parasol Lab, UIUC</h3>
-            <p class="subtitle">
-              This project explores how GPUs can be integrated into the Standard Template Adaptive Parallel Library (STAPL) to speed up for_each, an algorithm in C++ STL. 
-              By using CUDA and benchmarking on an 8-GPU NVIDIA H100 system, we found that using pinned and zero-copy memory dramatically reduces memory copy overhead and delivers 10-100x speedups over CPU execution for complex workloads. 
-              Overall, we observed that GPU acceleration can effectively improve runtime of common STL algorithms. I am currently working on accelerating other STL-equivalent STAPL algorithms such as reverse.
+            <h1>About</h1>
+            <p>
+              Hi! I'm Swarup, a Computer Engineering senior at the University of Illinois at Urbana-Champaign.
             </p>
-          </div>
-          <div class="tags">
-            <span class="tag">CUDA</span><span class="tag">C++</span><span class="tag">MPI</span><span class="tag">Linux</span>
-          </div>
-          <div class="list">
-            <div class="row">
-              <span>Poster</span>
-              <small><a href="files/STAPL_POSTER_COPY.pdf" target="_blank" rel="noopener">View PDF</a></small>
+            <div class="links-row" style="margin-top: 0.75rem;">
+              <a class="inline-link" href="mailto:swarupm2@illinois.edu">Email</a>
+              <a class="inline-link" href="https://github.com/swarupm3" target="_blank" rel="noopener">GitHub</a>
             </div>
-            <div class="row">
-              <span>GitLab</span>
-              <small><a href="https://gitlab.com/parasol-lab/stapl/-/tree/master/stapl?ref_type=heads" target="_blank" rel="noopener">gitlab.com/parasol-lab/stapl</a></small>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
 
-    <!-- Projects -->
-    <section id="projects">
-      <h2>Featured Projects</h2>
-      <div class="filterbar" role="toolbar" aria-label="Project filters">
-      </div>
-      <div class="grid" id="projectGrid" aria-live="polite">
-        <article class="col-6 card pad project" data-tags="cuda hpc">
-          <div class="thumb carousel">
-            <button class="carousel-btn prev" aria-label="Previous">‹</button>
-          <div class="carousel-track">
-            <video src="files/fpga_demo.mp4" muted autoplay loop playsinline></video>
-          </div>       
-            <button class="carousel-btn next" aria-label="Next">›</button>
-          </div>
-          <div>
-            <h3>Camera Vision Pipeline on FPGA</h3>
-          </div>
-          <div class="tags">
-            <span class="tag">SystemVerilog</span><span class="tag">I2C</span><span class="tag">Vivado</span>
-          </div>
-          <div class="list">
-            <ul>
-              <li>Stable grayscale 640 x 480 VGA YUV422 camera output @ 60Hz</li>
-              <li>Real-time edge detection using filters and UV thresholds</li>
-              <li>XADC-based brightness dial with 128 discrete levels </li>
-            </ul>
-            <div class="row">
-            <span>Repo</span>
-            <small>
-              <a href="https://github.com/swarupm3/FPGA-Camera-Project"
-                target="_blank"
-                rel="noopener">
-                github.com/swarupm3/FPGA-Camera-Project
-              </a>
-          </small>
-        </div>
-
-          </div>
-        </article>
-
-        <article class="col-6 card pad project" data-tags="fpga">
-          <a class="thumb" href="#">
-            <img src="files/thermometer_2.png" alt="FPGA board" loading="lazy" />
-          </a>
-          <div>
-            <h3>Interactive Thermometer</h3>
-          </div>
-          <div class="tags">
-            <span class="tag">Circuit Design</span><span class="tag">Oscilloscope</span><span class="tag">Temperature Sesnors</span>
-          </div>
-          <div class="list">
-            <ul>
-              <li>User adjustable hot and cold thresholds via potentiometer dials</li>
-              <li>Circuit tracks temperature based on touch using TMP36 sensor</li>
-              <li>Alerts user with LEDs to indicate if the temperature is too hot or cold</li>
-            </ul>
-          </div>
-          <div class="row">
-            <span>Report</span>
-            <small>
-              <a href= files/Thermometer_Report.pdf
-                target="_blank"
-                rel="noopener">
-                Interactive Thermometer Report
-              </a>
-          </small>
-        </div>
-        </article>
-
-        <article class="col-6 card pad project" data-tags="embedded">
-          <a class="thumb" href="#">
-            <img src="files/4096robot.jpg" alt="ESP32 dev board" loading="lazy" />
-          </a>
-          <div>
-            <h3>Herme-Z FIRST Robotics Competition Robot</h3>
-          </div>
-          <div class="tags">
-            <span class="tag">Python</span><span class="tag">CAN</span><span class="tag">Object Detection</span>
-          </div>
-
-          <div class="list">
-            <ul>
-              <li>Neural Network Pipeline for in field Object Detection</li>
-              <li>Fully autonomous, semi autonomous, and teleoperated control modes</li>
-              <li>4-Camera vision system using PhotonVision for April Tag detection</li>
-            </ul>
-          </div>
-
-          <div class="row">
-            <span>Repo</span>
-            <small>
-              <a href="https://github.com/CtrlZ-FRC4096/Robot-2024-Public"
-                target="_blank"
-                rel="noopener">
-                github.com/CtrlZ-FRC4096/Robot-2024-Public
-              </a>
-          </small>
-        </div>
-        </article>
-
-        <article class="col-6 card pad project" data-tags="web">
-          <div class="thumb carousel">
-          <button class="carousel-btn prev" aria-label="Previous">‹</button>
-          <div class="carousel-track">
-            <img src="files/business_beacon_1.png" alt="FPGA camera output" />
-            <img src="files/business_beacon_2.png" alt="Edge detection output" />
-          </div>
-          <button class="carousel-btn next" aria-label="Next">›</button>
-        </div>
-          <div>
-            <h3>Business Beacon Webapp</h3>
-          </div>
-          <div class="tags">
-            <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span>
-          </div>
-          <div class="list">
-            <ul>
-              <li>Webapp to store business contact info, addresses, and services</li>
-              <li>Perplexity API used to LLM autofill data for a given Company</li>
-              <li>Placed 6th at FBLA National Leadership Conference (Orlando, FL) Coding and Programming Event 2024</li>
-            </ul>
-          </div>
-          <div class="row">
-            <span>Repo</span>
-            <small>
-              <a href="https://github.com/swarupm3/Business-Beacon"
-                target="_blank"
-                rel="noopener">
-                github.com/swarupm3/Business-Beacon
-              </a>
-          </small>
-        </div>
-        <div class="row">
-            <span>Website</span>
-            <small>
-              <a href="https://fbla.ajaxcore.com/login/"
-                target="_blank"
-                rel="noopener">
-                Business Beacon
-              </a>
-          </small>
-        </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="experience">
-      <h2>Experience</h2>
-      <div class="grid">
-        <div class="col-12 card pad">
-          <div class="list">
-
-            <div class="row"><strong>UIUC ECE Dept — ECE 220 Course Staff</strong> <small>Aug 2025 – Present</small></div>
-
-            <div class="list">
-              <ul>
-                <li>Mentored 30+ students weekly, providing technical feedback for C, C++ and Assembly projects</li>
-                <li>Proctored exams and maintained accurate grading standards</li>
+            <div style="margin-top: 2rem;">
+              <h2>Interests</h2>
+              <ul class="mono-list">
+                <li>Computer architecture</li>
+                <li>Parallel computing</li>
+                <li>Hardware-software co-design</li>
               </ul>
             </div>
+          </div>
 
-
-            <div class="row"><strong>Parasol Lab, UIUC — Undergraduate Research Assistant</strong> <small>May 2025 – Present</small></div>
-
-            <div class="list">
-              <ul>
-                <li>Benchmarked C++ STAPL and STL algorithm runtimes across 64 samples (99% Confidence Interval)</li>
-                <li>Enabled multi-GPU STAPL execution using C++ and CUDA, achieving 100x speedup over CPU base</li>
-                <li>Streamlined compilation, linking and execution for 25+ MPI configurations via Bash and Linux tools</li>
-                <li>Automated data visualization using Python to graph runtime metrics, accelerating algorithm analysis</li>
-              </ul>
+          <div class="pfp-frame">
+            <img
+              src="files/pfp.png"
+              alt="Swarup Majumder"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="pfp-fallback" aria-label="Profile picture placeholder">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="square">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path>
+              </svg>
+              <span>files/pfp.png</span>
             </div>
-
-            
-            <div class="row"><strong>FIRST Robotics Team 4096 — Software Mentor and Lead</strong> <small>Dec 2022 – Aug 2024</small></div>
-
-            <div class="list">
-              <ul>
-                <li>Used CAN bus to control 30+ motors across 8 subsystems, enabling reliable low-latency communication</li>
-                <li>Deployed computer vision AI object detection to provide operator feedback, reducing cycle times by 30%</li>
-                <li>Managed Git workflows to ensure effective parallel development among 7 software team members</li>
-                <li>1st Place 2023 FIRST Robotics Competition World Championship</li>
-              </ul>
-            </div>
-
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="resume">
-      <h2>Resume</h2>
-      <div class="resume">
-        <div class="card pad">
-          <p class="subtitle">Prefer a PDF? Grab it here:</p>
-          <a class="btn" href="files/Swarup Majumder Resume.pdf" download>Download Resume PDF</a>
-          <p style="margin-top:1rem">Or view locally <a href="files/Swarup Majumder Resume.pdf" target="_blank" rel="noopener">in your browser</a>.</p>
+      <!-- View 3: Research -->
+      <section id="view-experience" class="view" aria-label="Research and experience">
+        <div class="work-section">
+          <h2>Research</h2>
+
+          <article class="entry">
+            <div class="entry-header">
+              <h3>Block Fusion – FAST Lab, UIUC</h3>
+              <span class="muted">Dec 2026 – Present</span>
+            </div>
+            <div class="muted" style="margin-bottom: 0.5rem;">
+              Advised by <a class="inline-link" href="https://ece.illinois.edu/about/directory/faculty/nskim" target="_blank" rel="noopener">Prof. Nam Sung Kim</a>
+            </div>
+            <p>
+              Working on fusion of multiple contiguous instructions (blocks) via microarchitectural + compiler-assisted methods.
+            </p>
+            <div class="links-row">
+              <a class="inline-link" href="https://fast.ece.illinois.edu/" target="_blank" rel="noopener">Lab Website</a>
+            </div>
+          </article>
+
+          <article class="entry">
+            <div class="entry-header">
+              <h3>GPU Interoperability for STAPL – Parasol Lab, UIUC</h3>
+              <span class="muted">May 2025 – May 2026</span>
+            </div>
+            <div class="muted" style="margin-bottom: 0.5rem;">
+              Advised by <a class="inline-link" href="https://siebelschool.illinois.edu/about/people/faculty/rwerger" target="_blank" rel="noopener">Prof. Lawrence Rauchwerger</a>
+            </div>
+            <p>
+              Explored integration of MPI, CUDA, and NVIDIA Thrust to enable multi-GPU support for various STAPL algorithms like <code style="color: var(--fg);">for_each</code>, <code style="color: var(--fg);">partial_sum</code>, <code style="color: var(--fg);">reverse</code>, and <code style="color: var(--fg);">reverse_copy</code>, resulting in speedups of up to 100x on an 8-GPU H100 system with pinned and zero-copy memory.
+            </p>
+            <div class="links-row">
+              <a class="inline-link" href="files/STAPL_POSTER_COPY.pdf" download>Download Poster PDF</a>
+              <button class="pdf-toggle-btn" type="button" data-pdf-toggle="stapl-poster-pdf" aria-expanded="false">View PDF</button>
+              <a class="inline-link" href="https://gitlab.com/parasol-lab/stapl/-/tree/master/stapl?ref_type=heads" target="_blank" rel="noopener">GitLab</a>
+            </div>
+            <div class="pdf-dropdown" id="stapl-poster-pdf">
+              <div class="pdf-viewer">
+                <object data="files/STAPL_POSTER_COPY.pdf#view=FitH" type="application/pdf">
+                  <div class="pdf-fallback">
+                    <p>Inline PDF preview is unavailable in this browser view.</p>
+                    <a class="inline-link" href="files/STAPL_POSTER_COPY.pdf" target="_blank" rel="noopener">Open poster PDF in new tab</a>
+                  </div>
+                </object>
+              </div>
+            </div>
+          </article>
         </div>
-        <div class="card pad">
-          <p class="subtitle">Skills</p>
-          <ul>
-            <li>Languages: C, C++, SystemVerilog, Verilog, Python, CUDA, Bash, Java</li>
-            <li>Tools: Git, Linux, GDB, Vivado, MPI, NVIDIA NSight, Docker</li>
-            <li>Protocols: I2C, SPI, UART, CAN, AXI4-Lite</li>
-          </ul>
+      </section>
+
+      <!-- View 4: Projects -->
+      <section id="view-projects" class="view" aria-label="Projects">
+        <div id="projects-index" class="work-section">
+          <h2>Projects</h2>
+          <div class="project-list">
+            <article class="project-item">
+              <button class="project-title-btn" type="button" data-project="spin-coater">Automatic Spin Coater (WIP)</button>
+              <p class="project-summary">A device to automatically apply spin coating solution to silicon wafers.</p>
+            </article>
+
+            <article class="project-item">
+              <button class="project-title-btn" type="button" data-project="ooo-rv32im">The Rice cOoOker</button>
+              <p class="project-summary">A 2-way superscalar out-of-order core supporting the RV32IM ISA.</p>
+            </article>
+
+            <article class="project-item">
+              <button class="project-title-btn" type="button" data-project="unix-os">txgOS</button>
+              <p class="project-summary">A Unix-based operating system with a user mode, file system, and virtual memory support.</p>
+            </article>
+
+            <article class="project-item">
+              <button class="project-title-btn" type="button" data-project="fpga-camera">FPGA Vision System</button>
+              <p class="project-summary">640 × 480 VGA camera vision system with edge and facial detection implemented in RTL.</p>
+            </article>
+
+            <article class="project-item">
+              <button class="project-title-btn" type="button" data-project="thermometer">Interactive Thermometer</button>
+              <p class="project-summary">Analog/digital temperature measuring circuit with user-adjustable hot/cold threshold detection.</p>
+            </article>
+          </div>
         </div>
-      </div>
-    </section>
 
-    <section id="contact">
-      <h2>Contact</h2>
-      <div class="grid">
-        <form class="col-12 card pad" action="mailto:swarupm2@illinois.edu" method="post" enctype="text/plain" onsubmit="notifySent()">
-          <label class="sr-only" for="name">Name</label>
-          <input id="name" name="name" placeholder="Your name" class="row" style="border:none" />
+        <article id="project-reader" class="project-reader" aria-live="polite">
+          <button id="project-back-btn" class="back-btn" type="button">← Back to Projects</button>
+          <h2 id="project-reader-title"></h2>
+          <div id="project-reader-body"></div>
+        </article>
+      </section>
 
-          <label class="sr-only" for="email">Email</label>
-          <input id="email" name="email" placeholder="Your email" class="row" style="border:none" />
+      <!-- View 5: Resume -->
+      <section id="view-resume" class="view" aria-label="Resume and skills">
+        <div class="work-section">
+          <h2>Resume</h2>
+          <div class="links-row" style="margin-top: 0;">
+            <a class="inline-link" href="files/Swarup_Majumder_Resume.pdf" download>Download PDF</a>
+            <button class="pdf-toggle-btn" type="button" data-pdf-toggle="resume-pdf" aria-expanded="false">View PDF</button>
+          </div>
+          <div class="pdf-dropdown" id="resume-pdf">
+            <div class="pdf-viewer">
+              <object data="files/Swarup_Majumder_Resume.pdf#view=FitH" type="application/pdf">
+                <div class="pdf-fallback">
+                  <p>Inline PDF preview is unavailable in this browser view.</p>
+                  <a class="inline-link" href="files/Swarup_Majumder_Resume.pdf" target="_blank" rel="noopener">Open PDF in new tab</a>
+                </div>
+              </object>
+            </div>
+          </div>
+          <div class="skills-grid">
+            <div class="skills-label">Languages</div>
+            <div class="skills-val">C, C++, SystemVerilog, Verilog, Python, CUDA, Bash, Java</div>
+            <div class="skills-label">Tools</div>
+            <div class="skills-val">Git, Linux, GDB, Vivado, MPI, NVIDIA Nsight, Docker</div>
+            <div class="skills-label">Protocols</div>
+            <div class="skills-val">I2C, SPI, UART, CAN, AXI4-Lite</div>
+          </div>
+        </div>
+      </section>
+    </main>
 
-          <label class="sr-only" for="message">Message</label>
-          <input id="message" name="message" placeholder="Your message" class="row" style="border:none" />
-
-          <button class="btn" type="submit">Send</button>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <footer class="container">
-    <p class="subtitle">© <span id="year"></span> Swarup Majumder <span class="dot-sep">•</span> Built with plain HTML/CSS.</p>
-  </footer>
+    <footer>
+      <span>© <span id="year"></span> Swarup Majumder</span>
+    </footer>
+  </div>
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
-    function notifySent(){ alert('Thanks! Your email client will open to send this message.'); }
-  </script>
-  
-  <script>
-    document.querySelectorAll('.carousel').forEach(carousel => {
-    const track = carousel.querySelector('.carousel-track');
-    const slides = track.children;
-    let index = 0;
 
-    const nextBtn = carousel.querySelector('.next');
-    const prevBtn = carousel.querySelector('.prev');
-
-    if (slides.length <= 1) {
-      nextBtn.style.display = 'none';
-      prevBtn.style.display = 'none';
-      return;
+    /* ===== Theme Toggle ===== */
+    const themeToggle = document.getElementById('theme-toggle');
+    function updateThemeLabel(theme) {
+      themeToggle.textContent = theme === 'dark' ? 'Light' : 'Dark';
     }
+    updateThemeLabel(document.documentElement.getAttribute('data-theme') || 'dark');
 
-    function update() {
-      track.style.transform = `translateX(-${index * 100}%)`;
+    themeToggle.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      updateThemeLabel(next);
+    });
 
-      prevBtn.disabled = index === 0;
-      nextBtn.disabled = index === slides.length - 1;
+    /* ===== Collapsible PDF Dropdowns ===== */
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-pdf-toggle]');
+      if (!btn) return;
+      const target = document.getElementById(btn.dataset.pdfToggle);
+      if (!target) return;
+      const isOpen = target.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(isOpen));
+      btn.textContent = isOpen ? 'Hide PDF' : 'View PDF';
+    });
 
-      prevBtn.style.opacity = prevBtn.disabled ? 0.3 : 0.8;
-      nextBtn.style.opacity = nextBtn.disabled ? 0.3 : 0.8;
-    }
+    const navLinks = document.querySelectorAll('.nav-link[data-tab]');
+    const views = {
+      swarup: document.getElementById('view-swarup'),
+      experience: document.getElementById('view-experience'),
+      projects: document.getElementById('view-projects'),
+      resume: document.getElementById('view-resume')
+    };
 
-    nextBtn.onclick = () => {
-      if (index < slides.length - 1) {
-        index++;
-        update();
+    /* ===== Projects Reader ===== */
+    const projectsIndex = document.getElementById('projects-index');
+    const projectReader = document.getElementById('project-reader');
+    const projectReaderTitle = document.getElementById('project-reader-title');
+    const projectReaderBody = document.getElementById('project-reader-body');
+    const projectBackBtn = document.getElementById('project-back-btn');
+
+    const projectDetails = {
+      'spin-coater': {
+        title: 'Automatic Spin Coater',
+        html: `
+          <div class="ooo-section" style="margin-top: 0; padding-top: 0; border-top: none;">
+            <p>This is my senior design project. More details coming soon!</p>
+          </div>
+        `
+      },
+      'ooo-rv32im': {
+        title: 'The Rice cOoOker',
+        html: `
+          <div class="ooo-section" style="margin-top: 0; padding-top: 0; border-top: none;">
+            <h4>Key Features</h4>
+            <ul class="mono-list">
+              <li>2-wide superscalar front end and back end</li>
+              <li>Next-2-line prefetcher</li>
+              <li>Pipelined instruction and data caches</li>
+              <li>Bimodal branch predictor with branch target buffer</li>
+              <li>Early branch recovery</li>
+              <li>Return address stack</li>
+              <li>Split LSQ with store forwarding and out-of-order loads</li>
+              <li>Early wakeup</li>
+              <li>Dual-engine radix-4 divider</li>
+              <li>Multiplier with fast paths</li>
+              <li>Dual ALUs</li>
+            </ul>
+          </div>
+
+          <div class="ooo-section">
+            <h4>Summary Metrics (click to inspect)</h4>
+            <div class="ooo-kpi-grid" id="ooo-kpi-grid">
+              <button type="button" class="ooo-kpi-btn active" data-kpi="freq">
+                <span class="ooo-kpi-label">Clock</span>
+                <span class="ooo-kpi-val">581.4 MHz</span>
+                <span class="ooo-kpi-sub">1720 ps · +0.007 ps WNS</span>
+              </button>
+              <button type="button" class="ooo-kpi-btn" data-kpi="area">
+                <span class="ooo-kpi-label">Cell Area</span>
+                <span class="ooo-kpi-val">296,160 µm²</span>
+                <span class="ooo-kpi-sub">Limit 300,000 µm²</span>
+              </button>
+              <button type="button" class="ooo-kpi-btn" data-kpi="ipc">
+                <span class="ooo-kpi-label">Geomean IPC</span>
+                <span class="ooo-kpi-val">0.952</span>
+                <span class="ooo-kpi-sub">vs 0.634 base (+50.2%)</span>
+              </button>
+              <button type="button" class="ooo-kpi-btn" data-kpi="power">
+                <span class="ooo-kpi-label">Mean Power</span>
+                <span class="ooo-kpi-val">27.07 mW</span>
+                <span class="ooo-kpi-sub">vs 25.11 mW base</span>
+              </button>
+              <button type="button" class="ooo-kpi-btn" data-kpi="pd4">
+                <span class="ooo-kpi-label">Geomean PD^4</span>
+                <span class="ooo-kpi-val">25.151</span>
+                <span class="ooo-kpi-sub">3rd on leaderboard</span>
+              </button>
+            </div>
+            <div class="ooo-detail-box" id="ooo-kpi-detail"></div>
+          </div>
+
+          <div class="ooo-section">
+            <h4>Interactive Block Diagram (click any block)</h4>
+            <p class="muted" style="margin-bottom: 0.4rem;">Click any block in the diagram to inspect its role in the processor.</p>
+            <div class="ooo-diagram-wrap">
+              <svg class="ooo-diagram-svg" viewBox="0 0 752 432" role="img" aria-label="2-way superscalar RV32IM out-of-order processor block diagram">
+                <defs>
+                  <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="var(--muted)" />
+                  </marker>
+                  <marker id="arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="var(--accent)" />
+                  </marker>
+                </defs>
+
+                <!-- ===== Connections / Arrows ===== -->
+                <!-- I-Cache Miss / Refill path around top and right edge to Memory Arbiter -->
+                <path class="ooo-wire" d="M 124 11 L 124 5 L 742 5 L 742 365 L 575 365 L 575 373" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+
+                <!-- Front-end & Pipeline -->
+                <path class="ooo-wire" d="M 58 36 L 73 36" marker-end="url(#arrow)" />
+                <path class="ooo-wire" d="M 35 78 L 35 59" marker-end="url(#arrow)" />
+                <path class="ooo-wire" d="M 104 105 L 111 105" marker-end="url(#arrow)" />
+                <path class="ooo-wire" d="M 124 58 L 124 75" marker-end="url(#arrow)" />
+                <path class="ooo-wire" d="M 218 105 L 225 105" marker-end="url(#arrow)" />
+                <path class="ooo-wire" d="M 269 88 L 269 59" marker-end="url(#arrow)" />
+                <path class="ooo-wire" d="M 294 36 L 311 36" marker-end="url(#arrow)" />
+                <path class="ooo-wire" d="M 362 56 L 362 81" marker-end="url(#arrow)" marker-start="url(#arrow)" />
+                <path class="ooo-wire" d="M 468 84 L 468 68 L 392 68 L 392 59" marker-end="url(#arrow)" />
+                <path class="ooo-wire" d="M 410 36 L 435 36" marker-end="url(#arrow)" />
+                <path class="ooo-wire" d="M 534 36 L 555 36" marker-end="url(#arrow)" />
+                <path class="ooo-wire" d="M 592 56 L 592 85" marker-end="url(#arrow)" />
+                <path class="ooo-wire" d="M 626 105 L 633 105" marker-end="url(#arrow)" />
+                <!-- Commit to Free List -->
+                <path class="ooo-wire-accent" d="M 538 105 L 508 105" marker-end="url(#arrow-accent)" />
+
+                <!-- Dispatch to Dispatch Bus (routed cleanly through open gap between Free List and Commit) -->
+                <path class="ooo-wire" d="M 521 56 L 521 151" marker-end="url(#arrow)" />
+
+                <!-- Dispatch Bus to 5 Reservation Stations (centered on 110px columns) -->
+                <path class="ooo-wire" d="M 87 174 L 87 190" marker-end="url(#arrow)" />
+                <path class="ooo-wire" d="M 206 174 L 206 190" marker-end="url(#arrow)" />
+                <path class="ooo-wire" d="M 325 174 L 325 190" marker-end="url(#arrow)" />
+                <path class="ooo-wire" d="M 444 174 L 444 190" marker-end="url(#arrow)" />
+                <path class="ooo-wire" d="M 563 174 L 563 190" marker-end="url(#arrow)" />
+
+                <!-- RS to Execution Units (aligned) -->
+                <path class="ooo-wire" d="M 87 232 L 87 254" marker-end="url(#arrow)" />
+                <path class="ooo-wire" d="M 177 232 L 177 254" marker-end="url(#arrow)" />
+                <path class="ooo-wire" d="M 235 232 L 235 254" marker-end="url(#arrow)" />
+                <path class="ooo-wire" d="M 325 232 L 325 254" marker-end="url(#arrow)" />
+                <path class="ooo-wire" d="M 444 232 L 444 254" marker-end="url(#arrow)" />
+                <path class="ooo-wire" d="M 563 232 L 563 254" marker-end="url(#arrow)" />
+
+                <!-- Execution Units to Common Data Bus (2 Lanes) -->
+                <path class="ooo-wire" d="M 87 302 L 87 321" marker-end="url(#arrow)" />
+                <path class="ooo-wire" d="M 177 302 L 177 321" marker-end="url(#arrow)" />
+                <path class="ooo-wire" d="M 235 302 L 235 321" marker-end="url(#arrow)" />
+                <path class="ooo-wire" d="M 325 302 L 325 321" marker-end="url(#arrow)" />
+                <path class="ooo-wire" d="M 444 302 L 444 321" marker-end="url(#arrow)" />
+
+                <!-- CDB Writeback to Physical Register File -->
+                <path class="ooo-wire-accent" d="M 499 334 L 681 334 L 681 241" marker-end="url(#arrow-accent)" />
+
+                <!-- LSU / AGU to Load/Store Queues & Load Queue to CDB -->
+                <path class="ooo-wire" d="M 563 302 L 563 358 L 262 358 L 262 373" marker-end="url(#arrow)" />
+                <path class="ooo-wire" d="M 262 358 L 152 358 L 152 373" marker-end="url(#arrow)" />
+                <path class="ooo-wire-accent" d="M 132 376 L 132 347" marker-end="url(#arrow-accent)" />
+
+                <!-- Memory Row Connections -->
+                <path class="ooo-wire" d="M 216 396 L 201 396" marker-end="url(#arrow)" />
+                <path class="ooo-wire" d="M 308 396 L 323 396" marker-end="url(#arrow)" />
+                <path class="ooo-wire" d="M 468 396 L 483 396" marker-end="url(#arrow)" marker-start="url(#arrow)" />
+                <path class="ooo-wire" d="M 608 396 L 623 396" marker-end="url(#arrow)" marker-start="url(#arrow)" />
+
+                <!-- ===== Row 1: Pipeline ===== -->
+                <g class="ooo-node" data-block="pc">
+                  <rect x="12" y="16" width="46" height="40" rx="4" />
+                  <text x="35" y="38" text-anchor="middle">PC</text>
+                </g>
+
+                <g class="ooo-node" data-block="icache">
+                  <rect x="76" y="14" width="96" height="44" rx="4" />
+                  <text x="124" y="28" text-anchor="middle">4 KB 2 Way</text>
+                  <text x="124" y="38" text-anchor="middle">Pipelined</text>
+                  <text x="124" y="48" text-anchor="middle">I-Cache</text>
+                </g>
+
+                <g class="ooo-node" data-block="decode">
+                  <rect x="202" y="16" width="92" height="40" rx="4" />
+                  <text x="248" y="38" text-anchor="middle">Decode(2 Way)</text>
+                </g>
+
+                <g class="ooo-node" data-block="rename">
+                  <rect x="314" y="16" width="96" height="40" rx="4" />
+                  <text x="362" y="38" text-anchor="middle">Rename(2 Way)</text>
+                </g>
+
+                <g class="ooo-node" data-block="dispatch">
+                  <rect x="438" y="16" width="96" height="40" rx="4" />
+                  <text x="486" y="38" text-anchor="middle">Dispatch(2 Way)</text>
+                </g>
+
+                <g class="ooo-node" data-block="rob">
+                  <rect x="558" y="16" width="68" height="40" rx="4" />
+                  <text x="592" y="38" text-anchor="middle">ROB</text>
+                </g>
+
+                <!-- ===== Row 2: Predictor, Fetch, IFQ, RAT, Free List, Commit, RRAT ===== -->
+                <g class="ooo-node" data-block="bpred">
+                  <rect x="8" y="78" width="96" height="54" rx="4" />
+                  <text x="56" y="92" text-anchor="middle">Bimodal</text>
+                  <text x="56" y="102" text-anchor="middle">Branch Predictor</text>
+                  <text x="56" y="112" text-anchor="middle">(8 Entry RAS + 64</text>
+                  <text x="56" y="122" text-anchor="middle">Entry BTB/PHT)</text>
+                </g>
+
+                <g class="ooo-node" data-block="fetch">
+                  <rect x="114" y="78" width="104" height="54" rx="4" />
+                  <text x="166" y="94" text-anchor="middle">Fetch (2 Way)</text>
+                  <text x="166" y="106" text-anchor="middle">Next-Line Prefetcher</text>
+                  <text x="166" y="118" text-anchor="middle">2 × 32B Line Buffers</text>
+                </g>
+
+                <g class="ooo-node" data-block="ifq">
+                  <rect x="228" y="88" width="82" height="34" rx="4" />
+                  <text x="269" y="107" text-anchor="middle">IFQ (16 Entries)</text>
+                </g>
+
+                <g class="ooo-node" data-block="rat">
+                  <rect x="320" y="84" width="106" height="42" rx="4" />
+                  <text x="373" y="101" text-anchor="middle">Rename Table (RAT)</text>
+                  <text x="373" y="113" text-anchor="middle">+ 4 Branch Checkpoints</text>
+                </g>
+
+                <g class="ooo-node" data-block="freelist">
+                  <rect x="434" y="84" width="70" height="42" rx="4" />
+                  <text x="469" y="101" text-anchor="middle">Free List</text>
+                  <text x="469" y="113" text-anchor="middle">(32 Entries)</text>
+                </g>
+
+                <g class="ooo-node" data-block="commit">
+                  <rect x="538" y="88" width="88" height="34" rx="4" />
+                  <text x="582" y="107" text-anchor="middle">Commit(2 Way)</text>
+                </g>
+
+                <g class="ooo-node" data-block="rrat">
+                  <rect x="636" y="88" width="96" height="34" rx="4" />
+                  <text x="684" y="107" text-anchor="middle">Retirement Map (RRAT)</text>
+                </g>
+
+                <!-- ===== Row 3: Dispatch Bus ===== -->
+                <g class="ooo-bus">
+                  <rect x="32" y="154" width="586" height="20" rx="2" />
+                  <text x="325" y="167" text-anchor="middle">Dispatch Bus</text>
+                </g>
+
+                <!-- ===== Row 4: 5 Matched-Size Reservation Stations (110px wide each) + PRF ===== -->
+                <g class="ooo-node" data-block="br_rs">
+                  <rect x="32" y="193" width="110" height="39" rx="4" />
+                  <text x="87" y="209" text-anchor="middle">Branch Reservation</text>
+                  <text x="87" y="220" text-anchor="middle">Station (4 Entries)</text>
+                </g>
+
+                <g class="ooo-node" data-block="alu_rs">
+                  <rect x="151" y="193" width="110" height="39" rx="4" />
+                  <text x="206" y="209" text-anchor="middle">ALU Reservation</text>
+                  <text x="206" y="220" text-anchor="middle">Station (8 Entries)</text>
+                </g>
+
+                <g class="ooo-node" data-block="mul_rs">
+                  <rect x="270" y="193" width="110" height="39" rx="4" />
+                  <text x="325" y="209" text-anchor="middle">Mul Reservation</text>
+                  <text x="325" y="220" text-anchor="middle">Station (4 Entries)</text>
+                </g>
+
+                <g class="ooo-node" data-block="div_rs">
+                  <rect x="389" y="193" width="110" height="39" rx="4" />
+                  <text x="444" y="209" text-anchor="middle">Div Reservation</text>
+                  <text x="444" y="220" text-anchor="middle">Station (2 Entries)</text>
+                </g>
+
+                <g class="ooo-node" data-block="ls_rs">
+                  <rect x="508" y="193" width="110" height="39" rx="4" />
+                  <text x="563" y="209" text-anchor="middle">Load/Store Reservation</text>
+                  <text x="563" y="220" text-anchor="middle">Station (8 Entries)</text>
+                </g>
+
+                <g class="ooo-node" data-block="prf">
+                  <rect x="630" y="190" width="102" height="46" rx="4" />
+                  <text x="681" y="209" text-anchor="middle">Physical Register</text>
+                  <text x="681" y="221" text-anchor="middle">File (64 Registers)</text>
+                </g>
+
+                <!-- ===== Row 5: Execution Units (Aligned & Matched 110px Columns, 44px Height) ===== -->
+                <g class="ooo-node" data-block="br_unit">
+                  <rect x="32" y="258" width="110" height="44" rx="4" />
+                  <text x="87" y="282" text-anchor="middle">Branch Unit</text>
+                </g>
+
+                <g class="ooo-node" data-block="alu0">
+                  <rect x="151" y="258" width="52" height="44" rx="4" />
+                  <text x="177" y="282" text-anchor="middle">ALU0</text>
+                </g>
+
+                <g class="ooo-node" data-block="alu1">
+                  <rect x="209" y="258" width="52" height="44" rx="4" />
+                  <text x="235" y="282" text-anchor="middle">ALU1</text>
+                </g>
+
+                <g class="ooo-node" data-block="mul_unit">
+                  <rect x="270" y="258" width="110" height="44" rx="4" />
+                  <text x="325" y="272" text-anchor="middle">Mul Unit</text>
+                  <text x="325" y="282" text-anchor="middle">(4 Stage Pipeline +</text>
+                  <text x="325" y="292" text-anchor="middle">Fast Paths)</text>
+                </g>
+
+                <g class="ooo-node" data-block="div_unit">
+                  <rect x="389" y="258" width="110" height="44" rx="4" />
+                  <text x="444" y="272" text-anchor="middle">Div Unit</text>
+                  <text x="444" y="282" text-anchor="middle">(Dual Engine Radix 4</text>
+                  <text x="444" y="292" text-anchor="middle">+ Fast Paths)</text>
+                </g>
+
+                <g class="ooo-node" data-block="lsu">
+                  <rect x="508" y="258" width="110" height="44" rx="4" />
+                  <text x="563" y="282" text-anchor="middle">LSU / AGU</text>
+                </g>
+
+                <!-- ===== Row 6: Common Data Bus (2 Lanes) ===== -->
+                <g class="ooo-bus">
+                  <rect x="32" y="324" width="467" height="20" rx="2" />
+                  <text x="265" y="337" text-anchor="middle">Common Data Bus (2 Lanes)</text>
+                </g>
+
+                <!-- ===== Row 7: Memory Hierarchy ===== -->
+                <g class="ooo-node" data-block="lq">
+                  <rect x="106" y="376" width="92" height="40" rx="4" />
+                  <text x="152" y="392" text-anchor="middle">Load Queue</text>
+                  <text x="152" y="404" text-anchor="middle">(4 Entries)</text>
+                </g>
+
+                <g class="ooo-node" data-block="sq">
+                  <rect x="216" y="376" width="92" height="40" rx="4" />
+                  <text x="262" y="392" text-anchor="middle">Store Queue</text>
+                  <text x="262" y="404" text-anchor="middle">(4 Entries)</text>
+                </g>
+
+                <g class="ooo-node" data-block="dcache">
+                  <rect x="326" y="376" width="142" height="40" rx="4" />
+                  <text x="397" y="398" text-anchor="middle">2 KB 2 Way Pipeline D-Cache</text>
+                </g>
+
+                <g class="ooo-node" data-block="mem_arb">
+                  <rect x="486" y="376" width="122" height="40" rx="4" />
+                  <text x="547" y="392" text-anchor="middle">Memory Arbiter +</text>
+                  <text x="547" y="404" text-anchor="middle">Cacheline Adapter</text>
+                </g>
+
+                <g class="ooo-node" data-block="dram">
+                  <rect x="626" y="376" width="72" height="40" rx="4" />
+                  <text x="662" y="398" text-anchor="middle">DRAM</text>
+                </g>
+              </svg>
+            </div>
+            <div class="ooo-detail-box" id="ooo-block-detail"></div>
+          </div>
+
+          <div class="ooo-section">
+            <h4>Benchmark Results Across 6 Workloads (click a row)</h4>
+            <p class="muted" style="margin-bottom: 0.4rem;">Click any benchmark row to inspect delay, power, PD^4, branch accuracy, D-cache misses, and superscalar utilization.</p>
+            <div class="ooo-table-wrap">
+              <table class="ooo-table" id="ooo-bench-table">
+                <thead>
+                  <tr>
+                    <th>Benchmark</th>
+                    <th>Base IPC</th>
+                    <th>Final IPC</th>
+                    <th>Delay (ms)</th>
+                    <th>Power (mW)</th>
+                    <th>PD^4</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="clickable-row active" data-bench="coremark"><td>CoreMark</td><td>0.64</td><td>0.8206</td><td>0.61115</td><td>26.837</td><td>3.744</td></tr>
+                  <tr class="clickable-row" data-bench="aes-sha"><td>AES-SHA</td><td>0.39</td><td>0.7119</td><td>1.87469</td><td>26.263</td><td>324.388</td></tr>
+                  <tr class="clickable-row" data-bench="compression"><td>Compression</td><td>0.72</td><td>1.4402</td><td>0.51356</td><td>27.627</td><td>1.922</td></tr>
+                  <tr class="clickable-row" data-bench="fft"><td>FFT</td><td>0.72</td><td>1.0954</td><td>1.82305</td><td>26.796</td><td>295.983</td></tr>
+                  <tr class="clickable-row" data-bench="mergesort"><td>Mergesort</td><td>0.69</td><td>0.8089</td><td>1.02454</td><td>27.421</td><td>30.214</td></tr>
+                  <tr class="clickable-row" data-bench="image"><td>Image</td><td>0.73</td><td>0.9978</td><td>0.81529</td><td>27.452</td><td>12.129</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="ooo-detail-box" id="ooo-bench-detail"></div>
+          </div>
+
+          <div class="ooo-section">
+            <h4>Feature Ablation &amp; Synthesis at 1720 ps (click a row)</h4>
+            <p class="muted" style="margin-bottom: 0.4rem;">ROI speedup relative to each modified variant (Table 3) paired with whole-core synthesis area and WNS slack (Table 4).</p>
+            <div class="ooo-table-wrap">
+              <table class="ooo-table" id="ooo-ablation-table">
+                <thead>
+                  <tr>
+                    <th>Configuration</th>
+                    <th>GM Speedup</th>
+                    <th>Area (µm²)</th>
+                    <th>WNS (ps)</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="clickable-row active" data-ablation="final"><td>Final (2-way, 4 CP, 1720 ps)</td><td>Baseline</td><td>296,159.55</td><td>+0.007</td><td>Pass</td></tr>
+                  <tr class="clickable-row" data-ablation="single-width"><td>Single-width cap (1-way F/D/C)</td><td>+32.16%</td><td>—</td><td>—</td><td>Sim only</td></tr>
+                  <tr class="clickable-row" data-ablation="rob-head"><td>ROB-head-only branches</td><td>+27.08%</td><td>293,012.51</td><td>-41.916</td><td>Timing</td></tr>
+                  <tr class="clickable-row" data-ablation="1-cp"><td>1 branch checkpoint</td><td>+16.18%</td><td>287,926.32</td><td>-23.766</td><td>Timing</td></tr>
+                  <tr class="clickable-row" data-ablation="8-cp"><td>8 branch checkpoints</td><td>-0.03%</td><td>302,480.78</td><td>-158.993</td><td>Timing/Area</td></tr>
+                  <tr class="clickable-row" data-ablation="prefetch-off"><td>Prefetch off</td><td>+6.86%</td><td>294,168.81</td><td>-63.804</td><td>Timing</td></tr>
+                  <tr class="clickable-row" data-ablation="ras-off"><td>RAS prediction off</td><td>+1.20%</td><td>268,676.43</td><td>-162.549</td><td>Timing</td></tr>
+                  <tr class="clickable-row" data-ablation="fwd-off"><td>Store-to-load forwarding off</td><td>+0.38%</td><td>294,175.72</td><td>+0.005</td><td>Pass</td></tr>
+                  <tr class="clickable-row" data-ablation="ser-cache"><td>Serialized caches</td><td>+1.91%</td><td>294,086.08</td><td>-83.796</td><td>Timing</td></tr>
+                  <tr class="clickable-row" data-ablation="big-cache"><td>8/4 KiB caches</td><td>-9.33%</td><td>359,674.26</td><td>-108.149</td><td>Timing/Area</td></tr>
+                  <tr class="clickable-row" data-ablation="big-lsq"><td>8L/8S LSQ</td><td>-4.70%</td><td>307,618.30</td><td>-42.762</td><td>Timing/Area</td></tr>
+                  <tr class="clickable-row" data-ablation="1-div"><td>Single divider engine</td><td>+1.28%</td><td>290,545.09</td><td>-34.166</td><td>Timing</td></tr>
+                  <tr class="clickable-row" data-ablation="mul-fast-off"><td>Mul fast paths (0 / 32768) off</td><td>+0.94%</td><td>295,669.85</td><td>-25.352</td><td>Timing</td></tr>
+                  <tr class="clickable-row" data-ablation="div-short-off"><td>Div shortcuts off</td><td>+2.63%</td><td>294,042.19</td><td>+0.027</td><td>Pass</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="ooo-detail-box" id="ooo-ablation-detail"></div>
+          </div>
+
+          <div class="ooo-section">
+            <h4>Full Report PDF</h4>
+            <div class="links-row" style="margin-top: 0;">
+              <a class="inline-link" href="files/rice_cOoOkers_411_OOO_Report.pdf" download>Download Report PDF</a>
+              <button class="pdf-toggle-btn" type="button" data-pdf-toggle="ooo-report-pdf" aria-expanded="false">View PDF</button>
+            </div>
+            <div class="pdf-dropdown" id="ooo-report-pdf">
+              <div class="pdf-viewer">
+                <object data="files/rice_cOoOkers_411_OOO_Report.pdf#view=FitH" type="application/pdf">
+                  <div class="pdf-fallback">
+                    <p>Inline PDF preview is unavailable in this browser view.</p>
+                    <a class="inline-link" href="files/rice_cOoOkers_411_OOO_Report.pdf" target="_blank" rel="noopener">Open report PDF in new tab</a>
+                  </div>
+                </object>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      'unix-os': {
+        title: 'txgOS',
+        html: `
+          <div class="ooo-section" style="margin-top: 0; padding-top: 0; border-top: none;">
+            <h4>Key Features</h4>
+            <ul class="mono-list">
+              <li>SV39 virtual paging</li>
+              <li>Up to 32 concurrent processes</li>
+              <li>32 kernel threads</li>
+              <li>4 GB FAT32-based read/write file system</li>
+              <li>32 KB file system cache</li>
+              <li>512-byte cache lines</li>
+              <li>Priority-driven interrupt support</li>
+              <li>Unix-like shell and user programs</li>
+              <li>ELF executable loading</li>
+              <li>Input/output redirection via pipes</li>
+            </ul>
+          </div>
+
+          <div class="ooo-section">
+            <h4>User Programs</h4>
+            <div style="margin-bottom: 1rem;">
+              <p class="muted" style="margin-bottom: 0.35rem;">Runnable Programs</p>
+              <ul class="mono-list">
+                <li>shell, ls, cat, touch, rm, echo, xargs, wc</li>
+                <li>txgvim (custom Vim-like text editor)</li>
+              </ul>
+            </div>
+            <div>
+              <p class="muted" style="margin-bottom: 0.35rem;">Games</p>
+              <ul class="mono-list">
+                <li>trek, zork, rogue, DOOM, snake</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="ooo-section">
+            <h4>Interactive Block Diagram (click any block)</h4>
+            <p class="muted" style="margin-bottom: 0.4rem;">Click any block to inspect how user programs interact with the kernel, ELF loader, filesystem, drivers, MMIO, and devices.</p>
+            <div class="ooo-diagram-wrap">
+              <svg class="ooo-diagram-svg" viewBox="0 0 740 536" role="img" aria-label="txgOS kernel and user mode interface block diagram">
+                <defs>
+                  <marker id="os-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="var(--muted)" />
+                  </marker>
+                  <marker id="os-arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="var(--accent)" />
+                  </marker>
+                </defs>
+
+                <!-- ===== Dashed Layer Containers ===== -->
+                <!-- User Mode Layer -->
+                <rect x="28" y="10" width="684" height="58" rx="4" fill="none" stroke="var(--accent)" stroke-width="1.1" stroke-dasharray="4 3" />
+                <text x="704" y="62" text-anchor="end" fill="var(--accent)" font-size="7.5" font-weight="700">User Mode</text>
+
+                <!-- Device Drivers Layer (expanded for clean label clearance) -->
+                <rect x="28" y="294" width="684" height="74" rx="4" fill="none" stroke="var(--border)" stroke-width="1.1" stroke-dasharray="4 3" />
+                <text x="704" y="362" text-anchor="end" fill="var(--muted)" font-size="7.5">Device Drivers</text>
+
+                <!-- MMIO Layer -->
+                <rect x="28" y="394" width="684" height="52" rx="4" fill="none" stroke="var(--border)" stroke-width="1.1" stroke-dasharray="4 3" />
+                <text x="704" y="440" text-anchor="end" fill="var(--muted)" font-size="7.5">MMIO</text>
+
+                <!-- Devices Layer -->
+                <rect x="28" y="468" width="684" height="56" rx="4" fill="none" stroke="var(--border)" stroke-width="1.1" stroke-dasharray="4 3" />
+                <text x="704" y="518" text-anchor="end" fill="var(--muted)" font-size="7.5">Devices</text>
+
+                <!-- ===== Connections / Arrows ===== -->
+                <!-- User Program <-> Kernel (syscalls) -->
+                <path class="ooo-wire-accent" d="M 270 52 L 270 86" marker-start="url(#os-arrow-accent)" marker-end="url(#os-arrow-accent)" />
+                <rect x="234" y="61" width="72" height="14" rx="2" fill="var(--bg)" stroke="var(--accent)" stroke-width="0.9" />
+                <text x="270" y="70.5" text-anchor="middle" fill="var(--accent)" font-size="6.8">Syscalls</text>
+
+                <!-- User Program <-> ELF Loader (load) -->
+                <path class="ooo-wire-accent" d="M 480 52 L 480 95" marker-start="url(#os-arrow-accent)" marker-end="url(#os-arrow-accent)" />
+                <rect x="454" y="61" width="52" height="14" rx="2" fill="var(--bg)" stroke="var(--accent)" stroke-width="0.9" />
+                <text x="480" y="70.5" text-anchor="middle" fill="var(--accent)" font-size="6.8">Load</text>
+
+                <!-- ELF Loader <-> Filesystem (IO) -->
+                <path class="ooo-wire-accent" d="M 480 123 L 480 162" marker-start="url(#os-arrow-accent)" marker-end="url(#os-arrow-accent)" />
+                <rect x="466" y="140" width="28" height="13" rx="2" fill="var(--bg)" stroke="var(--accent)" stroke-width="0.9" />
+                <text x="480" y="149" text-anchor="middle" fill="var(--accent)" font-size="6.6">IO</text>
+
+                <!-- Kernel <-> Filesystem (IO) -->
+                <path class="ooo-wire" d="M 350 132 L 350 162" marker-start="url(#os-arrow)" marker-end="url(#os-arrow)" />
+                <rect x="336" y="140" width="28" height="13" rx="2" fill="var(--bg)" stroke="var(--border)" stroke-width="0.9" />
+                <text x="350" y="149" text-anchor="middle" fill="var(--muted)" font-size="6.6">IO</text>
+
+                <!-- Kernel <-> PLIC Driver -->
+                <path class="ooo-wire" d="M 88 132 L 88 308" marker-start="url(#os-arrow)" marker-end="url(#os-arrow)" />
+
+                <!-- BLOB <-> MEMIO Driver -->
+                <path class="ooo-wire" d="M 656 109 L 698 109 L 698 326 L 680 326" marker-start="url(#os-arrow)" marker-end="url(#os-arrow)" />
+
+                <!-- Filesystem <-> NGFS (IO) -->
+                <path class="ooo-wire" d="M 220 202 L 220 230" marker-start="url(#os-arrow)" marker-end="url(#os-arrow)" />
+                <rect x="206" y="209" width="28" height="13" rx="2" fill="var(--bg)" stroke="var(--border)" stroke-width="0.9" />
+                <text x="220" y="218" text-anchor="middle" fill="var(--muted)" font-size="6.6">IO</text>
+
+                <!-- Filesystem <-> DEVFS (IO) -->
+                <path class="ooo-wire" d="M 490 202 L 490 230" marker-start="url(#os-arrow)" marker-end="url(#os-arrow)" />
+                <rect x="476" y="209" width="28" height="13" rx="2" fill="var(--bg)" stroke="var(--border)" stroke-width="0.9" />
+                <text x="490" y="218" text-anchor="middle" fill="var(--muted)" font-size="6.6">IO</text>
+
+                <!-- NGFS <-> Cache -->
+                <path class="ooo-wire" d="M 220 268 L 220 308" marker-start="url(#os-arrow)" marker-end="url(#os-arrow)" />
+
+                <!-- Cache <-> VIOBLK Driver -->
+                <path class="ooo-wire" d="M 262 325 L 284 325" marker-start="url(#os-arrow)" marker-end="url(#os-arrow)" />
+
+                <!-- Cache <-> MEMIO Driver (underneath drivers, well above label) -->
+                <path class="ooo-wire" d="M 244 342 L 244 352 L 664 352 L 664 342" marker-start="url(#os-arrow)" marker-end="url(#os-arrow)" />
+
+                <!-- DEVFS <-> Drivers (IO) -->
+                <path class="ooo-wire" d="M 326 268 L 326 308" marker-start="url(#os-arrow)" marker-end="url(#os-arrow)" />
+                <rect x="312" y="280" width="28" height="13" rx="2" fill="var(--bg)" stroke="var(--border)" stroke-width="0.9" />
+                <text x="326" y="289" text-anchor="middle" fill="var(--muted)" font-size="6.6">IO</text>
+
+                <path class="ooo-wire" d="M 408 268 L 408 308" marker-start="url(#os-arrow)" marker-end="url(#os-arrow)" />
+                <rect x="394" y="280" width="28" height="13" rx="2" fill="var(--bg)" stroke="var(--border)" stroke-width="0.9" />
+                <text x="408" y="289" text-anchor="middle" fill="var(--muted)" font-size="6.6">IO</text>
+
+                <path class="ooo-wire" d="M 488 268 L 488 308" marker-start="url(#os-arrow)" marker-end="url(#os-arrow)" />
+                <rect x="474" y="280" width="28" height="13" rx="2" fill="var(--bg)" stroke="var(--border)" stroke-width="0.9" />
+                <text x="488" y="289" text-anchor="middle" fill="var(--muted)" font-size="6.6">IO</text>
+
+                <path class="ooo-wire" d="M 568 268 L 568 308" marker-start="url(#os-arrow)" marker-end="url(#os-arrow)" />
+                <rect x="554" y="280" width="28" height="13" rx="2" fill="var(--bg)" stroke="var(--border)" stroke-width="0.9" />
+                <text x="568" y="289" text-anchor="middle" fill="var(--muted)" font-size="6.6">IO</text>
+
+                <path class="ooo-wire" d="M 644 268 L 644 308" marker-start="url(#os-arrow)" marker-end="url(#os-arrow)" />
+                <rect x="630" y="280" width="28" height="13" rx="2" fill="var(--bg)" stroke="var(--border)" stroke-width="0.9" />
+                <text x="644" y="289" text-anchor="middle" fill="var(--muted)" font-size="6.6">IO</text>
+
+                <!-- Drivers <-> MMIO -->
+                <path class="ooo-wire" d="M 88 342 L 88 404" marker-start="url(#os-arrow)" marker-end="url(#os-arrow)" />
+                <rect x="70" y="374" width="36" height="13" rx="2" fill="var(--bg)" stroke="var(--border)" stroke-width="0.9" />
+                <text x="88" y="383" text-anchor="middle" fill="var(--muted)" font-size="6.2">MMIO</text>
+
+                <path class="ooo-wire" d="M 326 342 L 326 404" marker-start="url(#os-arrow)" marker-end="url(#os-arrow)" />
+                <path class="ooo-wire" d="M 408 342 L 408 378 L 326 378" />
+                <rect x="308" y="374" width="36" height="13" rx="2" fill="var(--bg)" stroke="var(--border)" stroke-width="0.9" />
+                <text x="326" y="383" text-anchor="middle" fill="var(--muted)" font-size="6.2">MMIO</text>
+
+                <path class="ooo-wire" d="M 488 342 L 488 380 L 456 380 L 456 404" marker-start="url(#os-arrow)" marker-end="url(#os-arrow)" />
+                <rect x="438" y="374" width="36" height="13" rx="2" fill="var(--bg)" stroke="var(--border)" stroke-width="0.9" />
+                <text x="456" y="383" text-anchor="middle" fill="var(--muted)" font-size="6.2">MMIO</text>
+
+                <path class="ooo-wire" d="M 568 342 L 568 404" marker-start="url(#os-arrow)" marker-end="url(#os-arrow)" />
+                <rect x="550" y="374" width="36" height="13" rx="2" fill="var(--bg)" stroke="var(--border)" stroke-width="0.9" />
+                <text x="568" y="383" text-anchor="middle" fill="var(--muted)" font-size="6.2">MMIO</text>
+
+                <!-- MMIO <-> Devices -->
+                <path class="ooo-wire" d="M 88 438 L 88 478" marker-start="url(#os-arrow)" marker-end="url(#os-arrow)" />
+                <path class="ooo-wire" d="M 326 438 L 326 478" marker-start="url(#os-arrow)" marker-end="url(#os-arrow)" />
+                <path class="ooo-wire" d="M 326 458 L 222 458 L 222 478" marker-end="url(#os-arrow)" />
+                <path class="ooo-wire" d="M 456 438 L 456 478" marker-start="url(#os-arrow)" marker-end="url(#os-arrow)" />
+                <path class="ooo-wire" d="M 568 438 L 568 478" marker-start="url(#os-arrow)" marker-end="url(#os-arrow)" />
+
+                <!-- ===== Nodes ===== -->
+                <!-- User Mode -->
+                <g class="ooo-node" data-os-block="user_prog">
+                  <rect x="180" y="18" width="360" height="34" rx="4" />
+                  <text x="360" y="38" text-anchor="middle">User Programs (shell, utilities, games)</text>
+                </g>
+
+                <!-- Kernel + ELF Loader + BLOB -->
+                <g class="ooo-node" data-os-block="kernel">
+                  <rect x="46" y="86" width="632" height="46" rx="4" />
+                  <text x="120" y="113" text-anchor="middle" style="font-size: 10px; font-weight: 700;">Kernel</text>
+                </g>
+                <g class="ooo-node" data-os-block="elf_loader">
+                  <rect x="434" y="95" width="92" height="28" rx="3" />
+                  <text x="480" y="112" text-anchor="middle">ELF Loader</text>
+                </g>
+                <g class="ooo-node" data-os-block="blob">
+                  <rect x="576" y="95" width="80" height="28" rx="3" />
+                  <text x="616" y="112" text-anchor="middle">BLOB</text>
+                </g>
+
+                <!-- Filesystem -->
+                <g class="ooo-node" data-os-block="fs">
+                  <rect x="150" y="162" width="528" height="40" rx="4" />
+                  <text x="414" y="185" text-anchor="middle" style="font-size: 9px; font-weight: 700;">Filesystem</text>
+                </g>
+
+                <!-- NGFS & DEVFS -->
+                <g class="ooo-node" data-os-block="ngfs">
+                  <rect x="150" y="230" width="140" height="38" rx="4" />
+                  <text x="220" y="252" text-anchor="middle">NGFS</text>
+                </g>
+                <g class="ooo-node" data-os-block="devfs">
+                  <rect x="304" y="230" width="374" height="38" rx="4" />
+                  <text x="491" y="252" text-anchor="middle">DEVFS</text>
+                </g>
+
+                <!-- Device Drivers -->
+                <g class="ooo-node" data-os-block="plic_drv">
+                  <rect x="46" y="308" width="84" height="34" rx="4" />
+                  <text x="88" y="328" text-anchor="middle">PLIC Driver</text>
+                </g>
+                <g class="ooo-node" data-os-block="cache">
+                  <rect x="178" y="308" width="84" height="34" rx="4" />
+                  <text x="220" y="328" text-anchor="middle">Cache</text>
+                </g>
+                <g class="ooo-node" data-os-block="vioblk_drv">
+                  <rect x="284" y="308" width="84" height="34" rx="4" />
+                  <text x="326" y="328" text-anchor="middle">VIOBLK Driver</text>
+                </g>
+                <g class="ooo-node" data-os-block="viorng_drv">
+                  <rect x="372" y="308" width="72" height="34" rx="4" />
+                  <text x="408" y="328" text-anchor="middle">VIORNG</text>
+                </g>
+                <g class="ooo-node" data-os-block="rtc_drv">
+                  <rect x="452" y="308" width="72" height="34" rx="4" />
+                  <text x="488" y="328" text-anchor="middle">RTC Driver</text>
+                </g>
+                <g class="ooo-node" data-os-block="uart_drv">
+                  <rect x="532" y="308" width="72" height="34" rx="4" />
+                  <text x="568" y="328" text-anchor="middle">UART Driver</text>
+                </g>
+                <g class="ooo-node" data-os-block="memio_drv">
+                  <rect x="608" y="308" width="72" height="34" rx="4" />
+                  <text x="644" y="328" text-anchor="middle">MEMIO</text>
+                </g>
+
+                <!-- MMIO -->
+                <g class="ooo-node" data-os-block="plic_mmio">
+                  <rect x="46" y="404" width="84" height="34" rx="4" />
+                  <text x="88" y="419" text-anchor="middle">PLIC</text>
+                  <text x="88" y="429" text-anchor="middle">MMIO</text>
+                </g>
+                <g class="ooo-node" data-os-block="virtio_mmio">
+                  <rect x="274" y="404" width="104" height="34" rx="4" />
+                  <text x="326" y="419" text-anchor="middle">VIRTIO</text>
+                  <text x="326" y="429" text-anchor="middle">MMIO</text>
+                </g>
+                <g class="ooo-node" data-os-block="rtc_mmio">
+                  <rect x="414" y="404" width="84" height="34" rx="4" />
+                  <text x="456" y="419" text-anchor="middle">RTC</text>
+                  <text x="456" y="429" text-anchor="middle">MMIO</text>
+                </g>
+                <g class="ooo-node" data-os-block="uart_mmio">
+                  <rect x="526" y="404" width="84" height="34" rx="4" />
+                  <text x="568" y="419" text-anchor="middle">UART</text>
+                  <text x="568" y="429" text-anchor="middle">MMIO</text>
+                </g>
+
+                <!-- Devices -->
+                <g class="ooo-node" data-os-block="plic_dev">
+                  <rect x="46" y="478" width="84" height="34" rx="4" />
+                  <text x="88" y="498" text-anchor="middle">PLIC</text>
+                </g>
+                <g class="ooo-node" data-os-block="rng_dev">
+                  <rect x="166" y="478" width="112" height="34" rx="4" />
+                  <text x="222" y="493" text-anchor="middle">QEMU Entropy</text>
+                  <text x="222" y="503" text-anchor="middle">Device</text>
+                </g>
+                <g class="ooo-node" data-os-block="blk_dev">
+                  <rect x="284" y="478" width="104" height="34" rx="4" />
+                  <text x="336" y="493" text-anchor="middle">QEMU Block</text>
+                  <text x="336" y="503" text-anchor="middle">Device</text>
+                </g>
+                <g class="ooo-node" data-os-block="rtc_dev">
+                  <rect x="414" y="478" width="84" height="34" rx="4" />
+                  <text x="456" y="498" text-anchor="middle">Goldfish RTC</text>
+                </g>
+                <g class="ooo-node" data-os-block="uart_dev">
+                  <rect x="520" y="478" width="96" height="34" rx="4" />
+                  <text x="568" y="493" text-anchor="middle">UART</text>
+                  <text x="568" y="503" text-anchor="middle">(PC16550D)</text>
+                </g>
+              </svg>
+            </div>
+            <div class="ooo-detail-box" id="os-block-detail"></div>
+          </div>
+        `
+      },
+      'fpga-camera': {
+        title: 'Camera Vision Pipeline on FPGA',
+        html: `
+          <div class="ooo-section" style="margin-top: 0; padding-top: 0; border-top: none;">
+            <h4>Specifications</h4>
+            <ul class="mono-list">
+              <li>YUV422 pixel format</li>
+              <li>7-bit RGB pixel depth</li>
+              <li>640 × 480 VGA resolution</li>
+              <li>60 FPS frame rate</li>
+              <li>12× bounding boxes</li>
+              <li>Adjustable edge + facial detection thresholds</li>
+              <li>7-bit ADC brightness dial</li>
+              <li>OV7670 camera</li>
+              <li>Spartan-7 Urbana Board FPGA</li>
+            </ul>
+            <div class="links-row" style="margin-top: 0.75rem;">
+              <a class="inline-link" href="https://github.com/swarupm3/FPGA-Camera-Project" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+
+          <div class="ooo-section">
+            <h4>Demo</h4>
+            <div class="media-frame">
+              <video
+                src="files/fpga_demo.mp4"
+                muted
+                autoplay
+                loop
+                playsinline
+                controls
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              ></video>
+              <div class="media-fallback">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="square">
+                  <rect x="2" y="5" width="14" height="14"></rect>
+                  <polygon points="16 10 22 6 22 18 16 14 16 10"></polygon>
+                </svg>
+                <span>files/fpga_demo.mp4</span>
+                <span style="font-size: 0.75rem;">640×480 VGA YUV422 camera pipeline @ 60Hz</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ooo-section">
+            <h4>Interactive Block Diagram (click any block)</h4>
+            <p class="muted" style="margin-bottom: 0.4rem;">Click any block in the diagram to inspect its inputs, outputs, and role in the FPGA vision pipeline.</p>
+            <div class="ooo-diagram-wrap">
+              <svg class="ooo-diagram-svg" viewBox="0 0 700 410" role="img" aria-label="FPGA camera vision system block diagram">
+                <defs>
+                  <marker id="fpga-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="var(--muted)" />
+                  </marker>
+                  <marker id="fpga-arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                    <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="var(--accent)" />
+                  </marker>
+                </defs>
+
+                <!-- Outer Top-Level FPGA Container -->
+                <rect x="44" y="18" width="560" height="352" rx="4" fill="none" stroke="var(--border)" stroke-width="1.2" stroke-dasharray="4 3" />
+
+                <!-- ===== Connections / Arrows ===== -->
+                <!-- External clk -> Clock Wizard -->
+                <path class="ooo-wire" d="M 10 135 L 66 135" marker-end="url(#fpga-arrow)" />
+                <!-- Clock Wizard -> xclk -> OV7670 -->
+                <path class="ooo-wire-accent" d="M 164 122 L 182 122 L 182 68 L 204 68" marker-end="url(#fpga-arrow-accent)" />
+                <text x="176" y="62" text-anchor="end" fill="var(--accent)" font-size="7">xclk</text>
+                <!-- Clock Wizard -> Cam Init + ROM -->
+                <path class="ooo-wire" d="M 164 138 L 204 138" marker-end="url(#fpga-arrow)" />
+                <!-- Clock Wizard -> vga_clk -> VGA Controller -->
+                <path class="ooo-wire-accent" d="M 116 162 L 116 184" marker-end="url(#fpga-arrow-accent)" />
+                <text x="110" y="176" text-anchor="end" fill="var(--accent)" font-size="7">vga_clk</text>
+                <!-- Clock Wizard -> hdmi_clk (straight up, clear of xclk arrow) -->
+                <path class="ooo-wire" d="M 116 110 L 116 82" marker-end="url(#fpga-arrow)" />
+                <text x="116" y="75" text-anchor="middle" fill="var(--muted)" font-size="7">hdmi_clk</text>
+
+                <!-- Cam Init + ROM <-> OV7670 (sda bidirectional, scl up) -->
+                <path class="ooo-wire" d="M 232 108 L 232 94" marker-start="url(#fpga-arrow)" marker-end="url(#fpga-arrow)" />
+                <path class="ooo-wire" d="M 278 108 L 278 94" marker-end="url(#fpga-arrow)" />
+
+                <!-- OV7670 -> Cam Capture (href, vsync, pclk, cam_data) -->
+                <path class="ooo-wire" d="M 358 94 L 358 108" marker-end="url(#fpga-arrow)" />
+                <path class="ooo-wire" d="M 398 94 L 398 108" marker-end="url(#fpga-arrow)" />
+                <path class="ooo-wire" d="M 438 94 L 438 108" marker-end="url(#fpga-arrow)" />
+                <path class="ooo-wire" d="M 478 94 L 478 108" marker-end="url(#fpga-arrow)" />
+
+                <!-- Cam Capture -> Bounding Boxes / Pixel Logic -->
+                <path class="ooo-wire" d="M 418 162 L 418 190 L 404 190" marker-end="url(#fpga-arrow)" />
+                <path class="ooo-wire-accent" d="M 462 162 L 462 272 L 430 272" marker-end="url(#fpga-arrow-accent)" />
+
+                <!-- External Threshold Switches -> Bounding Boxes -->
+                <path class="ooo-wire" d="M 622 204 L 424 204" marker-end="url(#fpga-arrow)" />
+                <text x="628" y="202" fill="var(--muted)" font-size="7">Threshold</text>
+                <text x="628" y="211" fill="var(--muted)" font-size="7">Switches</text>
+
+                <!-- Bounding Boxes -> Pixel Logic -->
+                <path class="ooo-wire-accent" d="M 368 228 L 368 250" marker-end="url(#fpga-arrow-accent)" />
+
+                <!-- Pixel Logic -> BRAM Port A (dina) -->
+                <path class="ooo-wire-accent" d="M 310 272 L 266 272" marker-end="url(#fpga-arrow-accent)" />
+
+                <!-- VGA Controller -> BRAM Port B (vga_pixel_idx) -->
+                <path class="ooo-wire" d="M 116 234 L 116 320 L 140 320" marker-end="url(#fpga-arrow)" />
+
+                <!-- BRAM Port B -> VGA to HDMI (doutb) -->
+                <path class="ooo-wire-accent" d="M 266 322 L 298 322 L 298 332 L 310 332" marker-end="url(#fpga-arrow-accent)" />
+
+                <!-- External VP/VN -> ADC -> Pixel Logic (pot_out) -->
+                <path class="ooo-wire" d="M 622 288 L 570 288" marker-end="url(#fpga-arrow)" />
+                <path class="ooo-wire" d="M 622 308 L 570 308" marker-end="url(#fpga-arrow)" />
+                <path class="ooo-wire-accent" d="M 526 274 L 526 260 L 430 260" marker-end="url(#fpga-arrow-accent)" />
+                <text x="628" y="291" fill="var(--muted)" font-size="7">VP</text>
+                <text x="628" y="311" fill="var(--muted)" font-size="7">VN</text>
+
+                <!-- Pixel Logic external toggles (skin_detect, edge_detect) -->
+                <path class="ooo-wire" d="M 346 306 L 346 294" marker-end="url(#fpga-arrow)" />
+                <path class="ooo-wire" d="M 390 306 L 390 294" marker-end="url(#fpga-arrow)" />
+
+                <!-- Clock inputs into VGA to HDMI (hdmi_clk, vga_clk) -->
+                <path class="ooo-wire" d="M 468 328 L 430 328" marker-end="url(#fpga-arrow)" />
+                <text x="472" y="331" fill="var(--muted)" font-size="7">hdmi_clk</text>
+                <path class="ooo-wire" d="M 468 344 L 430 344" marker-end="url(#fpga-arrow)" />
+                <text x="472" y="347" fill="var(--muted)" font-size="7">vga_clk</text>
+
+                <!-- VGA to HDMI -> hdmi_out -->
+                <path class="ooo-wire-accent" d="M 368 358 L 368 394" marker-end="url(#fpga-arrow-accent)" />
+                <text x="376" y="392" fill="var(--accent)" font-size="7.5" font-weight="700">hdmi_out</text>
+
+                <!-- External labels -->
+                <text x="8" y="130" fill="var(--muted)" font-size="7">clk</text>
+                <text x="56" y="34" fill="var(--muted)" font-size="6.8">clk: 100 MHz · hdmi_clk: 125 MHz</text>
+                <text x="56" y="44" fill="var(--muted)" font-size="6.8">vga_clk: 25 MHz · xclk: 24 MHz</text>
+
+                <!-- ===== Blocks ===== -->
+                <g class="ooo-node" data-fpga-block="ov7670">
+                  <rect x="206" y="48" width="290" height="44" rx="4" />
+                  <text x="351" y="73" text-anchor="middle">OV7670 Camera</text>
+                </g>
+
+                <g class="ooo-node" data-fpga-block="clk_wiz">
+                  <rect x="68" y="110" width="96" height="52" rx="4" />
+                  <text x="116" y="133" text-anchor="middle">Clock</text>
+                  <text x="116" y="144" text-anchor="middle">Wizard</text>
+                </g>
+
+                <g class="ooo-node" data-fpga-block="cam_init">
+                  <rect x="206" y="110" width="98" height="52" rx="4" />
+                  <text x="255" y="133" text-anchor="middle">Cam Init</text>
+                  <text x="255" y="144" text-anchor="middle">+ ROM</text>
+                </g>
+
+                <g class="ooo-node" data-fpga-block="cam_capture">
+                  <rect x="330" y="110" width="166" height="52" rx="4" />
+                  <text x="413" y="139" text-anchor="middle">Cam Capture</text>
+                </g>
+
+                <g class="ooo-node" data-fpga-block="vga_ctrl">
+                  <rect x="68" y="186" width="96" height="48" rx="4" />
+                  <text x="116" y="207" text-anchor="middle">VGA</text>
+                  <text x="116" y="218" text-anchor="middle">Controller</text>
+                </g>
+
+                <g class="ooo-node" data-fpga-block="bbox">
+                  <rect x="312" y="186" width="112" height="42" rx="4" />
+                  <text x="368" y="204" text-anchor="middle">Bounding</text>
+                  <text x="368" y="215" text-anchor="middle">Boxes</text>
+                </g>
+
+                <g class="ooo-node" data-fpga-block="bram_a">
+                  <rect x="142" y="250" width="124" height="46" rx="4" />
+                  <text x="204" y="270" text-anchor="middle">BRAM (Port A,</text>
+                  <text x="204" y="281" text-anchor="middle">write only)</text>
+                </g>
+
+                <g class="ooo-node" data-fpga-block="bram_b">
+                  <rect x="142" y="296" width="124" height="46" rx="4" />
+                  <text x="204" y="316" text-anchor="middle">BRAM (Port B,</text>
+                  <text x="204" y="327" text-anchor="middle">read only)</text>
+                </g>
+
+                <g class="ooo-node" data-fpga-block="pixel_logic">
+                  <rect x="312" y="252" width="116" height="40" rx="4" />
+                  <text x="370" y="275" text-anchor="middle">Pixel Logic</text>
+                </g>
+
+                <g class="ooo-node" data-fpga-block="adc">
+                  <rect x="482" y="276" width="88" height="44" rx="4" />
+                  <text x="526" y="301" text-anchor="middle">ADC</text>
+                </g>
+
+                <g class="ooo-node" data-fpga-block="vga_hdmi">
+                  <rect x="312" y="314" width="116" height="44" rx="4" />
+                  <text x="370" y="333" text-anchor="middle">VGA to</text>
+                  <text x="370" y="344" text-anchor="middle">HDMI</text>
+                </g>
+              </svg>
+            </div>
+            <div class="ooo-detail-box" id="fpga-block-detail"></div>
+          </div>
+
+          <div class="ooo-section">
+            <h4>Full Report PDF</h4>
+            <div class="links-row" style="margin-top: 0;">
+              <a class="inline-link" href="files/385_report.pdf" download>Download Report PDF</a>
+              <button class="pdf-toggle-btn" type="button" data-pdf-toggle="fpga-report-pdf" aria-expanded="false">View PDF</button>
+            </div>
+            <div class="pdf-dropdown" id="fpga-report-pdf">
+              <div class="pdf-viewer">
+                <object data="files/385_report.pdf#view=FitH" type="application/pdf">
+                  <div class="pdf-fallback">
+                    <p>Inline PDF preview is unavailable in this browser view.</p>
+                    <a class="inline-link" href="files/385_report.pdf" target="_blank" rel="noopener">Open report PDF in new tab</a>
+                  </div>
+                </object>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      'thermometer': {
+        title: 'Interactive Thermometer',
+        html: `
+          <div class="ooo-section" style="margin-top: 0; padding-top: 0; border-top: none;">
+            <h4>Key Features</h4>
+            <ul class="mono-list">
+              <li>Temperature tracking from 0–100°C via TMP36 sensor</li>
+              <li>User-adjustable hot and cold thresholds from 0–100°C</li>
+              <li>Alerts user if temperature is above hot or below cold thresholds</li>
+              <li>Custom-designed analog-to-digital converter (ADC)</li>
+            </ul>
+          </div>
+
+          <div class="ooo-section">
+            <h4>Image</h4>
+            <div class="media-frame">
+              <img
+                src="files/thermometer_2.png"
+                alt="Interactive thermometer circuit"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="media-fallback">
+                <span>files/thermometer_2.png</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ooo-section">
+            <h4>Full Report PDF</h4>
+            <div class="links-row" style="margin-top: 0;">
+              <a class="inline-link" href="files/Thermometer_Report.pdf" download>Download Report PDF</a>
+              <button class="pdf-toggle-btn" type="button" data-pdf-toggle="thermometer-report-pdf" aria-expanded="false">View PDF</button>
+            </div>
+            <div class="pdf-dropdown" id="thermometer-report-pdf">
+              <div class="pdf-viewer">
+                <object data="files/Thermometer_Report.pdf#view=FitH" type="application/pdf">
+                  <div class="pdf-fallback">
+                    <p>Inline PDF preview is unavailable in this browser view.</p>
+                    <a class="inline-link" href="files/Thermometer_Report.pdf" target="_blank" rel="noopener">Open report PDF in new tab</a>
+                  </div>
+                </object>
+              </div>
+            </div>
+          </div>
+        `
       }
     };
 
-    prevBtn.onclick = () => {
-      if (index > 0) {
-        index--;
-        update();
-      }
+    function showProjectsIndex() {
+      projectReader.classList.remove('active');
+      projectsIndex.style.display = 'block';
+    }
+
+    const oooKpiInfo = {
+      freq: '<strong>581.4 MHz (1720 ps clock period):</strong> Achieved +0.007 ps worst negative slack (WNS) using compile_ultra, ungrouping, and clock gating with zero Design Compiler warnings. Longest critical path ran inside the second radix-4 divider.',
+      area: '<strong>296,159.55 µm² cell area:</strong> Stays within the 300,000 µm² area budget with ~3,840 µm² to spare (up from 264,455 µm² on the 550 MHz base processor). Larger 8/4 KiB caches (359,674 µm²) and 8L/8S LSQ (307,618 µm²) exceeded the budget.',
+      ipc: '<strong>0.952 geomean IPC:</strong> Up from 0.634 on the 550 MHz base design (+50.2%). Compression reached 1.4402 IPC (from 0.72) and AES-SHA improved from 0.39 to 0.7119 IPC, driven primarily by 2-way superscalar throughput (+32.16% geomean speedup) and early branch recovery (+27.08%).',
+      power: '<strong>27.066 mW mean power:</strong> ~7.8% above the 25.11 mW base processor across the six benchmarks (ranging from 26.263 mW on AES-SHA to 27.627 mW on Compression).',
+      pd4: '<strong>25.151 geomean PD^4 (mW·ms^4):</strong> Computed as the geometric mean of P · D^4 across all six benchmarks, placing team rice_cOoOkers 3rd on the ECE 411 leaderboard.'
     };
 
-    update(); 
-});
-  </script>
+    const oooBlockInfo = {
+      pc: '<strong>PC:</strong> Holds the current instruction fetch address and updates sequentially or on branch/jump/return redirection.',
+      icache: '<strong>4 KB 2-Way Pipelined I-Cache:</strong> 2-way set-associative instruction cache with pipelined lookups.',
+      decode: '<strong>Decode (2-Way):</strong> Decodes up to two instructions per cycle into architectural source/destination operands and immediates.',
+      rename: '<strong>Rename (2-Way):</strong> Explicitly renames architectural registers to physical register tags with 2-wide lane dependency handling.',
+      dispatch: '<strong>Dispatch (2-Way):</strong> Allocates instructions in program order into the ROB and drives the Dispatch Bus to reservation stations.',
+      rob: '<strong>ROB:</strong> 32-entry reorder buffer tracking instruction completion status and enforcing in-order retirement.',
+      bpred: '<strong>Bimodal Branch Predictor (8-Entry RAS + 64-Entry BTB/PHT):</strong> Predicts branch directions and targets using a 64-entry BTB/PHT and an 8-entry return address stack.',
+      fetch: '<strong>Fetch (2-Way) Next-Line Prefetcher (2 × 32B Line Buffers):</strong> Fetches 2-wide instructions and prefetches sequential 32-byte lines into dual line buffers.',
+      ifq: '<strong>IFQ (16 Entries):</strong> 16-entry instruction fetch queue buffering fetched instructions ahead of decode.',
+      rat: '<strong>Rename Table (RAT) + 4 Branch Checkpoints:</strong> Maps architectural registers to speculative physical tags and saves 4 checkpoints for early branch mispredict recovery.',
+      freelist: '<strong>Free List (32 Entries):</strong> Tracks available physical register tags for rename allocation and recovers freed registers on flush/commit.',
+      commit: '<strong>Commit (2-Way):</strong> Retires up to two completed instructions per cycle in program order from the ROB head.',
+      rrat: '<strong>Retirement Map (RRAT):</strong> Maintains the architectural-to-physical register mapping at commit so old physical registers can be safely reclaimed.',
+      br_rs: '<strong>Branch Reservation Station (4 Entries):</strong> Holds pending branch/jump instructions until operands are ready for early branch execution.',
+      alu_rs: '<strong>ALU Reservation Station (8 Entries):</strong> Holds integer ALU operations and selects ready instructions via tree/lookahead scheduling.',
+      mul_rs: '<strong>Mul Reservation Station (4 Entries):</strong> Holds multiply operations for the multiplier pipeline and fast paths.',
+      div_rs: '<strong>Div Reservation Station (2 Entries):</strong> Holds divide operations for the dual radix-4 divider engines.',
+      ls_rs: '<strong>Load/Store Reservation Station (8 Entries):</strong> Holds memory instructions waiting for address/data generation.',
+      prf: '<strong>Physical Register File (64 Registers):</strong> Stores physical register values, read after issue for execution units and written back from the CDB.',
+      br_unit: '<strong>Branch Unit:</strong> Evaluates branch conditions and target addresses and triggers redirection/flushes on misprediction.',
+      alu0: '<strong>ALU0:</strong> First integer arithmetic/logic execution unit.',
+      alu1: '<strong>ALU1:</strong> Second integer arithmetic/logic execution unit.',
+      mul_unit: '<strong>Mul Unit (4-Stage Pipeline + Fast Paths):</strong> Executes RV32M multiplications with fast paths for multiply by zero and 32768.',
+      div_unit: '<strong>Div Unit (Dual-Engine Radix-4 + Fast Paths):</strong> Executes RV32M divisions using two radix-4 engines and early-exit shortcuts.',
+      lsu: '<strong>LSU / AGU:</strong> Computes load/store addresses and coordinates memory accesses with the Load/Store Queues.',
+      lq: '<strong>Load Queue (4 Entries):</strong> Tracks in-flight loads, checks older store dependencies, and supports store-to-load forwarding.',
+      sq: '<strong>Store Queue (4 Entries):</strong> Buffers speculative stores, forwards to younger loads, and commits stores to the D-cache.',
+      dcache: '<strong>2 KB 2-Way Pipelined D-Cache:</strong> Pipelined 2-way data cache servicing load/store requests and dirty line writebacks.',
+      mem_arb: '<strong>Memory Arbiter + Cacheline Adapter:</strong> Arbitrates between data and instruction cache memory requests with data requests getting priority and packs/unpacks 32-byte cache lines with 8-byte DRAM bursts.',
+      dram: '<strong>DRAM:</strong> External memory backing cache line fills and writebacks.'
+    };
 
+    const oooBenchInfo = {
+      coremark: '<strong>CoreMark:</strong> Final IPC 0.8206 (vs 0.64 base), delay 0.61115 ms, power 26.837 mW, PD^4 3.744. Branch accuracy 90.51% (55,418 correct / 5,809 mispred), D-cache misses 135 (0.190%, 5,313 miss cycles), dual ALU 37.09%, dual commit 29.64%.',
+      'aes-sha': '<strong>AES-SHA:</strong> Final IPC 0.7119 (vs 0.39 base), delay 1.87469 ms, power 26.263 mW, PD^4 324.388. Branch accuracy jumped to 73.95% (vs 49.33% base), D-cache misses 5,970 (2.021%, 220,584 miss cycles, LQ full 42.33%), dual dispatch 33.58%, dual commit 28.47%.',
+      compression: '<strong>Compression:</strong> Final IPC 1.4402 (vs 0.72 base), delay 0.51356 ms, power 27.627 mW, PD^4 1.922. Branch accuracy 92.35%, D-cache misses 785 (0.884%, 31,783 miss cycles), dual dispatch 63.88%, dual commit 59.39%.',
+      fft: '<strong>FFT:</strong> Final IPC 1.0954 (vs 0.72 base), delay 1.82305 ms, power 26.796 mW, PD^4 295.983. Branch accuracy 81.47%, D-cache misses 3,520 (1.387%, 144,049 miss cycles), Mul fast paths boosted IPC from 1.0319 to 1.0954 (+6.15%), dual dispatch 43.65%, dual commit 42.13%.',
+      mergesort: '<strong>Mergesort:</strong> Final IPC 0.8089 (vs 0.69 base), delay 1.02454 ms, power 27.421 mW, PD^4 30.214. Branch accuracy 82.30%, D-cache misses 2,478 (1.870%, 97,342 miss cycles), dual ALU 44.57%, dual commit 28.50%.',
+      image: '<strong>Image:</strong> Final IPC 0.9978 (vs 0.73 base), delay 0.81529 ms, power 27.452 mW, PD^4 12.129. Branch accuracy 86.15%, only 21 D-cache misses (0.047%, 650 miss cycles), prefetch gave +15.03% speedup and Div shortcuts +15.18%, dual dispatch 50.33%, dual commit 43.50%.'
+    };
+
+    const oooAblationInfo = {
+      final: '<strong>Final core (296,159.55 µm², +0.007 ps WNS):</strong> Passes both timing (581.4 MHz) and area (&lt;300,000 µm²) with 4 checkpoints, 2×32B prefetcher, 4L/4S LSQ with forwarding, and Mul/Div fast paths.',
+      'single-width': '<strong>Single-width cap (+32.16% GM speedup):</strong> Capping fetch, dispatch, and commit at 1-way while keeping 2 ALUs/CDBs lowers geomean IPC; Compression drops from 1.4402 to 0.9002.',
+      'rob-head': '<strong>ROB-head-only branches (+27.08% GM speedup, -41.916 ps WNS):</strong> Delaying branch resolution to the ROB head increases squashed valid ROB entries from 383,935 to 711,555.',
+      '1-cp': '<strong>1 branch checkpoint (+16.18% GM speedup, -23.766 ps WNS):</strong> Lowers geomean IPC to 0.8193 and causes checkpoint table full stalls in 71.17% of Image cycles.',
+      '8-cp': '<strong>8 branch checkpoints (-0.03% GM speedup, 302,480.78 µm², -158.993 ps WNS):</strong> Adds +6,321 µm² and misses timing/area for a negligible 0.025% geomean IPC difference vs 4 checkpoints.',
+      'prefetch-off': '<strong>Prefetch off (+6.86% GM speedup, 294,168.81 µm², -63.804 ps WNS):</strong> Disabling next-line prefetching hurts Image (+15.03% speedup for final) and misses timing.',
+      'ras-off': '<strong>RAS prediction off (+1.20% GM speedup, 268,676.43 µm², -162.549 ps WNS):</strong> Disabling the 8-entry return address stack raises return mispredictions on AES-SHA (7.10% to 89.99%) and FFT (0.22% to 50.16%).',
+      'fwd-off': '<strong>Store-to-load forwarding off (+0.38% GM speedup, 294,175.72 µm², +0.005 ps WNS):</strong> Passes timing and saves 1,984 µm², but forwarding helps load-dependent benchmarks like AES-SHA (+1.28%).',
+      'ser-cache': '<strong>Serialized caches (+1.91% GM speedup, 294,086.08 µm², -83.796 ps WNS):</strong> Disallowing concurrent lookup/acceptance hurts AES-SHA and FFT and fails timing.',
+      'big-cache': '<strong>8/4 KiB caches (-9.33% GM speedup, 359,674.26 µm², -108.149 ps WNS):</strong> Boosts AES-SHA by +52.20% but exceeds the 300,000 µm² area budget by 59,674 µm².',
+      'big-lsq': '<strong>8L/8S LSQ (-4.70% GM speedup, 307,618.30 µm², -42.762 ps WNS):</strong> Improves IPC on several workloads but exceeds the area limit by 7,618 µm².',
+      '1-div': '<strong>Single divider engine (+1.28% GM speedup, 290,545.09 µm², -34.166 ps WNS):</strong> Drops Image IPC from 0.9978 to 0.9244 and misses timing by -34.166 ps.',
+      'mul-fast-off': '<strong>Mul fast paths off (+0.94% GM speedup, 295,669.85 µm², -25.352 ps WNS):</strong> Removes the 0 and 32768 fast paths, reducing FFT IPC from 1.0954 to 1.0319 and failing timing.',
+      'div-short-off': '<strong>Div shortcuts off (+2.63% GM speedup, 294,042.19 µm², +0.027 ps WNS):</strong> Passes timing and saves 2,117 µm², but raises average divide latency on Image from 9.22 to 19 cycles.'
+    };
+
+    function bindOooShowcase() {
+      const kpiGrid = document.getElementById('ooo-kpi-grid');
+      const kpiDetail = document.getElementById('ooo-kpi-detail');
+      if (kpiGrid && kpiDetail) {
+        kpiDetail.innerHTML = oooKpiInfo.freq;
+        kpiGrid.querySelectorAll('.ooo-kpi-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            kpiGrid.querySelectorAll('.ooo-kpi-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            kpiDetail.innerHTML = oooKpiInfo[btn.dataset.kpi] || '';
+          });
+        });
+      }
+
+      const diagramWrap = projectReaderBody.querySelector('.ooo-diagram-wrap');
+      const blockDetail = document.getElementById('ooo-block-detail');
+      if (diagramWrap && blockDetail) {
+        const nodes = diagramWrap.querySelectorAll('.ooo-node[data-block]');
+        const firstBlock = nodes[0] ? nodes[0].dataset.block : 'pc';
+        if (nodes[0]) nodes[0].classList.add('selected');
+        blockDetail.innerHTML = oooBlockInfo[firstBlock] || '';
+
+        nodes.forEach(node => {
+          node.addEventListener('click', () => {
+            const key = node.dataset.block;
+            nodes.forEach(n => n.classList.toggle('selected', n.dataset.block === key));
+            blockDetail.innerHTML = oooBlockInfo[key] || '';
+          });
+        });
+      }
+
+      const benchTable = document.getElementById('ooo-bench-table');
+      const benchDetail = document.getElementById('ooo-bench-detail');
+      if (benchTable && benchDetail) {
+        benchDetail.innerHTML = oooBenchInfo.coremark;
+        benchTable.querySelectorAll('tr.clickable-row').forEach(row => {
+          row.addEventListener('click', () => {
+            benchTable.querySelectorAll('tr.clickable-row').forEach(r => r.classList.remove('active'));
+            row.classList.add('active');
+            benchDetail.innerHTML = oooBenchInfo[row.dataset.bench] || '';
+          });
+        });
+      }
+
+      const ablationTable = document.getElementById('ooo-ablation-table');
+      const ablationDetail = document.getElementById('ooo-ablation-detail');
+      if (ablationTable && ablationDetail) {
+        ablationDetail.innerHTML = oooAblationInfo.final;
+        ablationTable.querySelectorAll('tr.clickable-row').forEach(row => {
+          row.addEventListener('click', () => {
+            ablationTable.querySelectorAll('tr.clickable-row').forEach(r => r.classList.remove('active'));
+            row.classList.add('active');
+            ablationDetail.innerHTML = oooAblationInfo[row.dataset.ablation] || '';
+          });
+        });
+      }
+    }
+
+    const fpgaBlockInfo = {
+      ov7670: '<strong>OV7670 Camera:</strong> Receives the 24 MHz xclk and I2C/SCCB register configuration (sda/scl) from Cam Init + ROM, and outputs YUV422 640×480 video data alongside href, vsync, and pclk timing signals.',
+      clk_wiz: '<strong>Clock Wizard:</strong> Takes the 100 MHz board clock (clk) and generates hdmi_clk (125 MHz), vga_clk (25 MHz), and xclk (24 MHz) to drive the camera, frame buffer, and display pipeline.',
+      cam_init: '<strong>Cam Init + ROM:</strong> Reads 23 16-bit register/data pairs from cam_rom.sv and writes them to the camera over I2C/SCCB when start is asserted. Once all pairs are sent, it raises config_done to signal the rest of the pipeline that the camera is ready.',
+      cam_capture: '<strong>Cam Capture:</strong> Samples YUV422 luminance bytes every other pclk cycle after config_done is asserted, using href and vsync to track row and frame boundaries. Outputs the pixel coordinates (x/y) and luminance value to populate the frame buffer.',
+      vga_ctrl: '<strong>VGA Controller:</strong> Iterates left-to-right, top-to-bottom across each 640×480 frame on vga_clk (25 MHz). Computes a pixel index from DrawX/DrawY to read from BRAM Port B and drives sync signals for the HDMI encoder.',
+      bbox: '<strong>Bounding Boxes:</strong> Scans skin pixels using threshold switches that set the minimum count for a valid box, computing min/max x and y coordinates for 12 bounding boxes. Outputs those coordinates to Pixel Logic for facial localization overlays.',
+      bram_a: '<strong>BRAM (Port A, write only):</strong> Write side of the dual-port frame buffer clocked by pclk, storing processed 7-bit luminance values (dina) from Pixel Logic at the camera pixel address.',
+      bram_b: '<strong>BRAM (Port B, read only):</strong> Read side of the dual-port frame buffer clocked by vga_clk, handling clock domain crossing and outputting stored pixel data (doutb) indexed by the VGA Controller.',
+      pixel_logic: '<strong>Pixel Logic:</strong> Combinational logic in the top-level module that multiplies pixel luminance by the ADC brightness coefficient and handles edge-detection (white/black) and bounding-box (red overlay) modes based on toggle switches before writing dina to BRAM.',
+      adc: '<strong>ADC (XADC):</strong> Reads the analog potentiometer voltage across differential inputs VP and VN and converts it to a 7-bit value (pot_out). That coefficient scales the luminance of every pixel written to BRAM on the next frame.',
+      vga_hdmi: '<strong>VGA to HDMI:</strong> Clocked by hdmi_clk (125 MHz) and vga_clk (25 MHz), encodes doutb from BRAM Port B along with VGA timing signals into the final differential TMDS hdmi_out video stream.'
+    };
+
+    function bindFpgaShowcase() {
+      const diagramWrap = projectReaderBody.querySelector('.ooo-diagram-wrap');
+      const blockDetail = document.getElementById('fpga-block-detail');
+      if (!diagramWrap || !blockDetail) return;
+      const nodes = diagramWrap.querySelectorAll('.ooo-node[data-fpga-block]');
+      const firstBlock = nodes[0] ? nodes[0].dataset.fpgaBlock : 'ov7670';
+      if (nodes[0]) nodes[0].classList.add('selected');
+      blockDetail.innerHTML = fpgaBlockInfo[firstBlock] || '';
+
+      nodes.forEach(node => {
+        node.addEventListener('click', () => {
+          const key = node.dataset.fpgaBlock;
+          nodes.forEach(n => n.classList.toggle('selected', n.dataset.fpgaBlock === key));
+          blockDetail.innerHTML = fpgaBlockInfo[key] || '';
+        });
+      });
+    }
+
+    const osBlockInfo = {
+      user_prog: '<strong>User Programs:</strong> Runs in unprivileged user mode, requesting file/device access and process control through syscalls and loading executables via the ELF loader.',
+      kernel: '<strong>Kernel:</strong> Manages virtual memory, scheduling, traps/interrupts, syscalls, and the ELF loader that maps user binaries from the filesystem into user address space.',
+      blob: '<strong>BLOB:</strong> Embedded binary image interface inside the kernel backed directly by the MEMIO driver.',
+      fs: '<strong>Filesystem:</strong> Unified IO layer routing kernel and user-space file requests between NGFS (persistent storage) and DEVFS (device nodes).',
+      ngfs: '<strong>NGFS:</strong> On-disk filesystem handling files and directories through the block cache.',
+      devfs: '<strong>DEVFS:</strong> Virtual device filesystem exposing hardware drivers (VIOBLK, VIORNG, RTC, UART, MEMIO) through standard IO operations.',
+      plic_drv: '<strong>PLIC Driver:</strong> Handles external interrupt routing and prioritization for the kernel.',
+      cache: '<strong>Cache:</strong> Block cache sitting between NGFS and the VIOBLK/MEMIO drivers to reduce disk I/O latency.',
+      vioblk_drv: '<strong>VIOBLK Driver:</strong> VirtIO block device driver servicing reads and writes to the QEMU block device.',
+      viorng_drv: '<strong>VIORNG Device:</strong> VirtIO entropy driver pulling random bytes from the QEMU entropy device.',
+      rtc_drv: '<strong>RTC Driver:</strong> Real-time clock driver interfacing with the Goldfish RTC.',
+      uart_drv: '<strong>UART Driver:</strong> Serial console driver for terminal I/O over the PC16550D UART.',
+      memio_drv: '<strong>MEMIO Driver:</strong> Memory-backed I/O driver serving both DEVFS and the kernel BLOB.',
+      plic_mmio: '<strong>PLIC MMIO Interface:</strong> Memory-mapped register interface for the Platform-Level Interrupt Controller.',
+      virtio_mmio: '<strong>VIRTIO MMIO Interface:</strong> Shared memory-mapped transport for the VirtIO block and entropy devices.',
+      rtc_mmio: '<strong>RTC MMIO Interface:</strong> Memory-mapped registers for the Goldfish RTC.',
+      uart_mmio: '<strong>UART MMIO Interface:</strong> Memory-mapped registers for the PC16550D UART.',
+      plic_dev: '<strong>PLIC:</strong> Hardware Platform-Level Interrupt Controller.',
+      rng_dev: '<strong>QEMU Entropy Device:</strong> Virtualized hardware random number generator.',
+      blk_dev: '<strong>QEMU Block Device:</strong> Virtualized disk image backing NGFS.',
+      rtc_dev: '<strong>Goldfish RTC:</strong> Virtualized real-time clock device.',
+      uart_dev: '<strong>UART (PC16550D):</strong> Serial communication device powering the interactive shell and user programs.',
+      elf_loader: '<strong>ELF Loader:</strong> Reads executable binaries from the Filesystem over the IO interface, parses ELF headers/segments, and maps them into user-mode virtual address space.'
+    };
+
+    function bindOsShowcase() {
+      const diagramWrap = projectReaderBody.querySelector('.ooo-diagram-wrap');
+      const blockDetail = document.getElementById('os-block-detail');
+      if (!diagramWrap || !blockDetail) return;
+      const nodes = diagramWrap.querySelectorAll('.ooo-node[data-os-block]');
+      const firstBlock = nodes[0] ? nodes[0].dataset.osBlock : 'user_prog';
+      if (nodes[0]) nodes[0].classList.add('selected');
+      blockDetail.innerHTML = osBlockInfo[firstBlock] || '';
+
+      nodes.forEach(node => {
+        node.addEventListener('click', () => {
+          const key = node.dataset.osBlock;
+          nodes.forEach(n => n.classList.toggle('selected', n.dataset.osBlock === key));
+          blockDetail.innerHTML = osBlockInfo[key] || '';
+        });
+      });
+    }
+
+    function openProject(projectId) {
+      const project = projectDetails[projectId];
+      if (!project) return;
+      projectReaderTitle.textContent = project.title;
+      projectReaderBody.innerHTML = project.html;
+      if (projectId === 'ooo-rv32im') {
+        bindOooShowcase();
+      }
+      if (projectId === 'fpga-camera') {
+        bindFpgaShowcase();
+      }
+      if (projectId === 'unix-os') {
+        bindOsShowcase();
+      }
+      projectsIndex.style.display = 'none';
+      projectReader.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    document.querySelectorAll('.project-title-btn[data-project]').forEach(btn => {
+      btn.addEventListener('click', () => openProject(btn.dataset.project));
+    });
+
+    projectBackBtn.addEventListener('click', showProjectsIndex);
+
+    /* ===== Tab Navigation ===== */
+    function switchTab(tab, updateHash = true) {
+      if (!views[tab]) tab = 'swarup';
+      if (tab === 'projects') showProjectsIndex();
+
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.dataset.tab === tab);
+      });
+
+      Object.entries(views).forEach(([key, el]) => {
+        if (key === tab) {
+          el.classList.add('active');
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              el.classList.add('visible');
+            });
+          });
+        } else {
+          el.classList.remove('visible');
+          el.classList.remove('active');
+        }
+      });
+
+      if (updateHash) {
+        const targetHash = '#' + tab;
+        if (window.location.hash !== targetHash) {
+          history.replaceState(null, '', targetHash);
+        }
+      }
+
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        switchTab(link.dataset.tab);
+      });
+    });
+
+    function handleHashChange() {
+      const hash = window.location.hash.replace('#', '').toLowerCase();
+      switchTab(views[hash] ? hash : 'swarup', false);
+    }
+
+    window.addEventListener('hashchange', handleHashChange);
+    handleHashChange();
+  </script>
 </body>
 </html>
-
